@@ -1,0 +1,257 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "banks": {
+    "fmodstudio/mobile/master.bank": {
+      "sha256": "2f476718628bfcc8f48d89953fbd3633af480a6d01f7fdb8e941576533787911",
+      "bytes": 9754
+    },
+    "fmodstudio/mobile/brawler_8bit.bank": {
+      "sha256": "a2e3588672116e89b1da8a27e3386940e91a435ac4d3df11c75cfc3b2f3acc38",
+      "bytes": 662400
+    },
+    "fmodstudio/mobile/gameplay_common.bank": {
+      "sha256": "89237d605f41f94e3b92227b0dd0b4501cb6b4792f81ed1466d8261de49866e6",
+      "bytes": 3820640
+    }
+  },
+  "events": {
+    "54220d49-5a0a-4906-9684-fabcd9a0a191": {
+      "bank": "fmodstudio/mobile/brawler_8bit.bank",
+      "sound": "8bit_Throw_Cartridge",
+      "componentEvents": [
+        "{54220d49-5a0a-4906-9684-fabcd9a0a191} | b5f43b6c-d843-c201-9823-46556eb44311",
+        "{54220d49-5a0a-4906-9684-fabcd9a0a191} | b5f43b6c-d843-c201-9823-46556eb44311"
+      ],
+      "effectNames": [
+        "arcade_def_ulti_atk",
+        "arcade_def_ulti_atk_red"
+      ],
+      "path": "/assets/audio/studio/54220d49-5a0a-4906-9684-fabcd9a0a191.wav",
+      "sha256": "410542710a584b26aadfb7449845551757717555366413baa557136cd7b11ff3",
+      "sampleName": "8bitthrow_casette_01",
+      "sampleIndex": 10,
+      "channels": 2,
+      "sampleRate": 48000,
+      "frames": 90984,
+      "volumeDb": -6.020999908447266,
+      "pitchSemitones": -0.02199999988079071,
+      "randomVolumeDb": 1.937999963760376,
+      "randomPitchPercent": 3.4649999141693115,
+      "volumeMapping": [
+        [
+          -42.0,
+          -80.0
+        ],
+        [
+          -39.0,
+          -60.0
+        ],
+        [
+          -36.0,
+          -50.0
+        ],
+        [
+          -32.0,
+          -40.0
+        ],
+        [
+          -27.0,
+          -30.0
+        ],
+        [
+          -20.0,
+          -20.0
+        ],
+        [
+          -10.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          10.0
+        ]
+      ],
+      "pitchMapping": [
+        [
+          -1.0,
+          -24.0
+        ],
+        [
+          1.0,
+          24.0
+        ]
+      ],
+      "loopCount": 0,
+      "cooldownSeconds": 0.30000001192092896,
+      "maximumPolyphony": 3,
+      "stealingEnum": 2,
+      "sourceTimelineFrames": 95770,
+      "spatialMixing": "pending-native-listener-and-panner",
+      "eventGuid": "54220d49-5a0a-4906-9684-fabcd9a0a191"
+    },
+    "e9292b5c-aae8-49f6-8ec5-d624d28efa5d": {
+      "bank": "fmodstudio/mobile/brawler_8bit.bank",
+      "sound": "8bit_atk",
+      "componentEvents": [
+        "{e9292b5c-aae8-49f6-8ec5-d624d28efa5d} | b5f43b6c-a803-8643-c81a-f9137a373ebe",
+        "{e9292b5c-aae8-49f6-8ec5-d624d28efa5d} | b5f43b6c-a803-8643-c81a-f9137a373ebe"
+      ],
+      "effectNames": [
+        "arcade_def_atk",
+        "arcade_def_atk_red"
+      ],
+      "path": "/assets/audio/studio/e9292b5c-aae8-49f6-8ec5-d624d28efa5d.wav",
+      "sha256": "3772bcff31fd0fce8bd197e0e95c46f26881c3df5732e05ee3dc7f9efba539a0",
+      "sampleName": "8bit_atk_02",
+      "sampleIndex": 30,
+      "channels": 1,
+      "sampleRate": 48000,
+      "frames": 32868,
+      "volumeDb": -10.458000183105469,
+      "pitchSemitones": -0.02199999988079071,
+      "randomVolumeDb": 3.5220000743865967,
+      "randomPitchPercent": 3.4649999141693115,
+      "volumeMapping": [
+        [
+          -42.0,
+          -80.0
+        ],
+        [
+          -39.0,
+          -60.0
+        ],
+        [
+          -36.0,
+          -50.0
+        ],
+        [
+          -32.0,
+          -40.0
+        ],
+        [
+          -27.0,
+          -30.0
+        ],
+        [
+          -20.0,
+          -20.0
+        ],
+        [
+          -10.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          10.0
+        ]
+      ],
+      "pitchMapping": [
+        [
+          -1.0,
+          -24.0
+        ],
+        [
+          1.0,
+          24.0
+        ]
+      ],
+      "loopCount": 0,
+      "cooldownSeconds": 0.05000000074505806,
+      "maximumPolyphony": 10,
+      "stealingEnum": 2,
+      "sourceTimelineFrames": 34597,
+      "spatialMixing": "pending-native-listener-and-panner",
+      "eventGuid": "e9292b5c-aae8-49f6-8ec5-d624d28efa5d"
+    },
+    "3eafbb5d-1005-4595-a6b7-94fc56b21bda": {
+      "bank": "fmodstudio/mobile/gameplay_common.bank",
+      "sound": "Brawler_Hit",
+      "componentEvents": [
+        "{3eafbb5d-1005-4595-a6b7-94fc56b21bda} | b5f43b6c-ec91-0044-6ca1-3db060e59591",
+        "{3eafbb5d-1005-4595-a6b7-94fc56b21bda} | b5f43b6c-ec91-0044-6ca1-3db060e59591"
+      ],
+      "effectNames": [
+        "arcade_def_atk_hit",
+        "arcade_def_atk_hit_red"
+      ],
+      "path": "/assets/audio/studio/3eafbb5d-1005-4595-a6b7-94fc56b21bda.wav",
+      "sha256": "0ea0ea12d14a32742929d23673898e6939352a239096e8bddfe9cba57f1b03c7",
+      "sampleName": "brawler_hit_01",
+      "sampleIndex": 117,
+      "channels": 1,
+      "sampleRate": 48000,
+      "frames": 10969,
+      "volumeDb": -20.0,
+      "pitchSemitones": -0.3529999852180481,
+      "randomVolumeDb": 6.020999908447266,
+      "randomPitchPercent": 14.038999557495117,
+      "volumeMapping": [
+        [
+          -42.0,
+          -80.0
+        ],
+        [
+          -39.0,
+          -60.0
+        ],
+        [
+          -36.0,
+          -50.0
+        ],
+        [
+          -32.0,
+          -40.0
+        ],
+        [
+          -27.0,
+          -30.0
+        ],
+        [
+          -20.0,
+          -20.0
+        ],
+        [
+          -10.0,
+          -10.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          10.0,
+          10.0
+        ]
+      ],
+      "pitchMapping": [
+        [
+          -1.0,
+          -24.0
+        ],
+        [
+          1.0,
+          24.0
+        ]
+      ],
+      "loopCount": 0,
+      "cooldownSeconds": 0.029999999329447746,
+      "maximumPolyphony": 6,
+      "stealingEnum": 2,
+      "sourceTimelineFrames": 13712,
+      "spatialMixing": "pending-native-listener-and-panner",
+      "eventGuid": "3eafbb5d-1005-4595-a6b7-94fc56b21bda"
+    }
+  },
+  "scope": "Original sample packets and instrument gain/pitch modulation. Spatial listener/panner, master bus dynamics and full FMOD scheduler remain unported; browser RNG seed is independent."
+}

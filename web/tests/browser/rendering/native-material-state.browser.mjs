@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { chromium } from '@playwright/test';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+
+const CONFIG = { url: process.env.BRAWL_URL ?? 'http://127.0.0.1:5173', output: 'test-results/native-material-state', timeout: 60000, size: 4 };
+const report = { status: 'running', checks: [], errors: [], failures: [], nativeAndroidComparison: 'unrun' };
+await mkdir(CONFIG.output, { recursive: true });
+const manifest = JSON.parse(await readFile(new URL('../../../public/assets/materials/manifest.json', import.meta.url), 'utf8'));
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } }); page.setDefaultTimeout(CONFIG.timeout);
+  page.on('pageerror', e => report.errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) report.failures.push(`${r.status()} ${r.url()}`); });
+  await page.goto(CONFIG.url); await page.waitForSelector('.native-home');
+  const clipping = await page.evaluate(async size => {
+    const T = await import('/node_modules/three/build/three.module.js'), { NativeActorMaterial } = await import('/src/render/materials/native-materials.ts');
+    const gpu = new T.WebGLRenderer({ antialias: false, alpha: true }), target = new T.WebGLRenderTarget(size, size);
+    gpu.setSize(size, size); gpu.setRenderTarget(target); gpu.setClearColor(0x0000ff, 1);
+    const scene = new T.Scene(), camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 10); camera.position.z = 2;
+    const geometry = new T.PlaneGeometry(4, 4);
+    geometry.setAttribute('skinIndex', new T.Uint16BufferAttribute(new Uint16Array(geometry.attributes.position.count * 4), 4));
+    geometry.setAttribute('skinWeight', new T.Float32BufferAttribute(Array.from({ length: geometry.attributes.position.count }, () => [1, 0, 0, 0]).flat(), 4));
+    const recipe = { index: 0, name: 'clip-fixture', source: { shader: 'uber', blendMode: 4, constants: ['CLIP_PLANE'], variables: { floatVectors: { diffuse: [1, 0, 0, 1], clipPlane: [0, 0, 1, 0] } } }, textures: {}, menuTextures: {} };
+    const material = new NativeActorMaterial(recipe, {}), bone = new T.Bone(), mesh = new T.SkinnedMesh(geometry, material), rig = new T.Skeleton([bone]);
+    mesh.add(bone); mesh.bind(rig); scene.add(mesh);
+    const sample = () => {
+      scene.updateMatrixWorld(true); rig.update(); gpu.clear(); gpu.render(scene, camera);
+      const bytes = new Uint8Array(size * size * 4); gpu.readRenderTargetPixels(target, 0, 0, size, size, bytes);
+      return Array.from({ length: size }, (_, y) => Array.from({ length: size }, (_, x) => bytes[(y * size + x) * 4] > 100 ? 'R' : 'B').join(''));
+    };
+    const ground = sample();
+    material.uniforms.nativeClipPlane.value.set(1, 0, 0, 0); const side = sample();
+    material.uniforms.nativeClipPlane.value.set(0, 0, 1, 0); mesh.position.y = 0.8; const worldTranslation = sample();
+    mesh.position.y = 0; bone.rotation.z = Math.PI / 2; const skinned = sample();
+    bone.rotation.z = 0; material.uniforms.nativeClipPlane.value.set(0, 0, -1, 0);
+    const reversed = sample(); material.uniforms.nativeGroundClip.value = true; const groundOverride = sample();
+    material.uniforms.nativeGroundClip.value = false; material.uniforms.nativeClipPlane.value.set(0, 0, 0, 0); const boundary = sample();
+    material.uniforms.nativeClipPlane.value.w = -0.00001; const negativeConstant = sample();
+    material.uniforms.nativeHasClipPlane.value = false; const disabled = sample();
+    mesh.removeFromParent(); material.dispose(); geometry.dispose(); rig.dispose(); target.dispose(); gpu.dispose();
+    return { ground, side, worldTranslation, skinned, reversed, groundOverride, boundary, negativeConstant, disabled };
+  }, CONFIG.size);
+  report.clipping = clipping;
+  assert.deepEqual(clipping.ground, ['BBBB', 'BBBB', 'RRRR', 'RRRR']);
+  assert.deepEqual(clipping.side, Array(4).fill('BBRR'));
+  assert.deepEqual(clipping.worldTranslation, clipping.ground);
+  assert.deepEqual(clipping.skinned, clipping.ground);
+  assert.deepEqual(clipping.reversed, ['RRRR', 'RRRR', 'BBBB', 'BBBB']);
+  assert.deepEqual(clipping.groundOverride, clipping.ground);
+  assert.deepEqual(clipping.boundary, Array(4).fill('RRRR'));
+  assert.deepEqual(clipping.negativeConstant, Array(4).fill('BBBB'));
+  assert.deepEqual(clipping.disabled, Array(4).fill('RRRR'));
+  report.checks.push({ name: 'Actual GPU clips final world/skinned vertices, keeps the boundary, obeys plane direction and ground override, and ignores undeclared clipping', clipping });
+  const declared = Object.values(manifest.actors).flatMap(a => a.materials).filter(m => m.source.constants.includes('CLIP_PLANE'));
+  assert.equal(declared.length, 194);
+  assert.ok(declared.every(m => JSON.stringify(m.source.variables.floatVectors.clipPlane) === '[0,0,1,0]'));
+  report.checks.push({ name: 'All 194 currently declared clip planes use the source ground normal and zero constant', materials: declared.length });
+  await page.screenshot({ path: `${CONFIG.output}/source-ground-home.png` });
+  const invalid = structuredClone(manifest), badRecipe = invalid.actors.bull.materials.find(m => m.source.constants.includes('CLIP_PLANE'));
+  assert.ok(badRecipe); delete badRecipe.source.variables.floatVectors.clipPlane;
+  const failure = await browser.newPage(); failure.setDefaultTimeout(CONFIG.timeout);
+  failure.on('pageerror', e => report.errors.push(e.message));
+  let corrupt = true;
+  await failure.route('**/assets/materials/manifest.json', route => corrupt ? route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(invalid) }) : route.continue());
+  const openBull = async () => {
+    await failure.locator('[data-action=brawlers]').click(); await failure.locator('#brawler-search').fill('bull');
+    await failure.locator('.native-brawler-card[data-value=bull]').click();
+  };
+  await failure.goto(CONFIG.url); await failure.waitForSelector('.native-home'); await openBull();
+  await failure.waitForSelector('.native-notice');
+  assert.match(await failure.locator('.native-notice').innerText(), /Native clip plane is unresolved/);
+  assert.equal(await failure.evaluate(() => window.__brawl.library.models.has('bull')), false);
+  assert.equal(await failure.locator('.native-brawler-detail').count(), 0);
+  await failure.screenshot({ path: `${CONFIG.output}/invalid-plane.png` });
+  corrupt = false; await failure.reload(); await failure.waitForSelector('.native-home'); await openBull(); await failure.waitForSelector('.native-brawler-detail');
+  assert.equal(await failure.evaluate(() => window.__brawl.library.models.has('bull')), true);
+  report.checks.push('A missing declared plane blocks model publication and detail commit; a fresh reload of the correct manifest recovers');
+  assert.deepEqual(report.errors, []); assert.deepEqual(report.failures, []); report.status = 'passed';
+} catch (error) { report.status = 'failed'; report.error = String(error); throw error; }
+finally { await writeFile(`${CONFIG.output}/verification.json`, JSON.stringify(report, null, 2)); await browser.close(); console.log(JSON.stringify({ status: report.status, checks: report.checks.length, errors: report.errors, failures: report.failures })); }

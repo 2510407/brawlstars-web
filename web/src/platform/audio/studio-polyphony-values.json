@@ -1,0 +1,17 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "studioLibrarySha256": "592cdc4beba2aea5f177f0ed3c52c7ed018b09734a3fb584a4ec487cd926caf0",
+  "policy": 2,
+  "activeStateMin": 1,
+  "activeStateMax": 4,
+  "playingState": 3,
+  "stoppingState": 5,
+  "stopMode": 1,
+  "stopFlags": 0,
+  "rampFrames": 64,
+  "serialRule": "uint32 increment per admitted start; signed32 comparator b-a",
+  "releaseClock": "one measured browser render quantum; native block size depends on runtime and is not claimed equal"
+}

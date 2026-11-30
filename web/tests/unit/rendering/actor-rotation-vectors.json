@@ -1,0 +1,412 @@
+{
+  "source": {
+    "version": "70.647.1",
+    "elfSha256": "ec549efe54b89a06c11a11e48f89bae109c954aa4871aad8611d5a850102ca74",
+    "entry": "0xDD7DCC",
+    "steps": 3360,
+    "dt": 0.016666666666666666,
+    "method": "Original ARM64 instructions in Unicorn; expf uses host libm, unrelated menu response at 0x95085C is stubbed; no Android execution."
+  },
+  "cases": [
+    {
+      "speed": 0,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 2,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 6,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 31,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 61,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 181,
+          "angle": 100.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 182,
+          "angle": 95.0,
+          "velocity": 0.0
+        },
+        {
+          "frame": 241,
+          "angle": 4.6069793701171875,
+          "velocity": 0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": 1,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 101.0,
+          "velocity": 1.0
+        },
+        {
+          "frame": 2,
+          "angle": 102.0,
+          "velocity": 0.8464817404747009
+        },
+        {
+          "frame": 6,
+          "angle": 104.009765625,
+          "velocity": 0.08208499103784561
+        },
+        {
+          "frame": 31,
+          "angle": 104.13460540771484,
+          "velocity": 2.198721546006039e-34
+        },
+        {
+          "frame": 61,
+          "angle": 104.13460540771484,
+          "velocity": 0.0
+        },
+        {
+          "frame": 181,
+          "angle": 104.13460540771484,
+          "velocity": 0.0
+        },
+        {
+          "frame": 182,
+          "angle": 98.92787170410156,
+          "velocity": 0.0
+        },
+        {
+          "frame": 241,
+          "angle": 4.797459125518799,
+          "velocity": 0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": 7,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 107.0,
+          "velocity": 7.0
+        },
+        {
+          "frame": 2,
+          "angle": 114.0,
+          "velocity": 5.925372123718262
+        },
+        {
+          "frame": 6,
+          "angle": 128.06837463378906,
+          "velocity": 0.5745949149131775
+        },
+        {
+          "frame": 31,
+          "angle": 128.94227600097656,
+          "velocity": 1.539104967409857e-33
+        },
+        {
+          "frame": 61,
+          "angle": 128.94227600097656,
+          "velocity": 0.0
+        },
+        {
+          "frame": 181,
+          "angle": 128.94227600097656,
+          "velocity": 0.0
+        },
+        {
+          "frame": 182,
+          "angle": 122.49516296386719,
+          "velocity": 0.0
+        },
+        {
+          "frame": 241,
+          "angle": 5.940342903137207,
+          "velocity": 0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": 14,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 114.0,
+          "velocity": 14.0
+        },
+        {
+          "frame": 2,
+          "angle": 128.0,
+          "velocity": 13.654338836669922
+        },
+        {
+          "frame": 6,
+          "angle": 177.5958709716797,
+          "velocity": 9.622049331665039
+        },
+        {
+          "frame": 31,
+          "angle": 225.3202667236328,
+          "velocity": 0.00012515655544120818
+        },
+        {
+          "frame": 61,
+          "angle": 225.32049560546875,
+          "velocity": 1.8930238990838298e-19
+        },
+        {
+          "frame": 181,
+          "angle": 225.32049560546875,
+          "velocity": 0.0
+        },
+        {
+          "frame": 182,
+          "angle": 232.05445861816406,
+          "velocity": 0.0
+        },
+        {
+          "frame": 241,
+          "angle": 353.7953186035156,
+          "velocity": 0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": 28,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 128.0,
+          "velocity": 28.0
+        },
+        {
+          "frame": 2,
+          "angle": 156.0,
+          "velocity": 27.813953399658203
+        },
+        {
+          "frame": 6,
+          "angle": 264.3558044433594,
+          "velocity": 25.3354434967041
+        },
+        {
+          "frame": 31,
+          "angle": 192.01332092285156,
+          "velocity": 1.2613767385482788
+        },
+        {
+          "frame": 61,
+          "angle": 198.15501403808594,
+          "velocity": 0.00014085274597164243
+        },
+        {
+          "frame": 181,
+          "angle": 198.15541076660156,
+          "velocity": 0.0
+        },
+        {
+          "frame": 182,
+          "angle": 206.24765014648438,
+          "velocity": 0.0
+        },
+        {
+          "frame": 241,
+          "angle": 352.5438232421875,
+          "velocity": 0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": 55,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 155.0,
+          "velocity": 55.0
+        },
+        {
+          "frame": 2,
+          "angle": 210.0,
+          "velocity": 54.89011001586914
+        },
+        {
+          "frame": 6,
+          "angle": 67.81594848632812,
+          "velocity": 53.3745002746582
+        },
+        {
+          "frame": 31,
+          "angle": 339.74066162109375,
+          "velocity": 21.700448989868164
+        },
+        {
+          "frame": 61,
+          "angle": 245.525390625,
+          "velocity": 1.4152883291244507
+        },
+        {
+          "frame": 181,
+          "angle": 256.7577209472656,
+          "velocity": 3.899923732477578e-13
+        },
+        {
+          "frame": 182,
+          "angle": 261.9198303222656,
+          "velocity": 2.7154488510192087e-13
+        },
+        {
+          "frame": 241,
+          "angle": 355.2436218261719,
+          "velocity": 4.176244226166783e-24
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": 0.0
+        }
+      ]
+    },
+    {
+      "speed": -14,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 86.0,
+          "velocity": -14.0
+        },
+        {
+          "frame": 2,
+          "angle": 72.0,
+          "velocity": -13.654338836669922
+        },
+        {
+          "frame": 6,
+          "angle": 22.404132843017578,
+          "velocity": -9.622049331665039
+        },
+        {
+          "frame": 31,
+          "angle": 334.6797180175781,
+          "velocity": -0.00012515655544120818
+        },
+        {
+          "frame": 61,
+          "angle": 334.67950439453125,
+          "velocity": -1.8930238990838298e-19
+        },
+        {
+          "frame": 181,
+          "angle": 334.67950439453125,
+          "velocity": -0.0
+        },
+        {
+          "frame": 182,
+          "angle": 335.9455261230469,
+          "velocity": -0.0
+        },
+        {
+          "frame": 241,
+          "angle": 358.83349609375,
+          "velocity": -0.0
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": -0.0
+        }
+      ]
+    },
+    {
+      "speed": -55,
+      "values": [
+        {
+          "frame": 1,
+          "angle": 45.0,
+          "velocity": -55.0
+        },
+        {
+          "frame": 2,
+          "angle": 350.0,
+          "velocity": -54.89011001586914
+        },
+        {
+          "frame": 6,
+          "angle": 132.18405151367188,
+          "velocity": -53.3745002746582
+        },
+        {
+          "frame": 31,
+          "angle": 220.25933837890625,
+          "velocity": -21.700448989868164
+        },
+        {
+          "frame": 61,
+          "angle": 314.4745788574219,
+          "velocity": -1.4152883291244507
+        },
+        {
+          "frame": 181,
+          "angle": 303.2420959472656,
+          "velocity": -3.899923732477578e-13
+        },
+        {
+          "frame": 182,
+          "angle": 306.0799865722656,
+          "velocity": -2.7154488510192087e-13
+        },
+        {
+          "frame": 241,
+          "angle": 357.38525390625,
+          "velocity": -4.176244226166783e-24
+        },
+        {
+          "frame": 420,
+          "angle": 0.0,
+          "velocity": -0.0
+        }
+      ]
+    }
+  ]
+}

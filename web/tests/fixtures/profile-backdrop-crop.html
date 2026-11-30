@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07152a}#stage{width:100vw;height:100vh}</style>
+<div id="stage"></div>
+<script type="module">
+  import { NativeUI } from '/src/ui/core/native.ts';
+  const q = new URLSearchParams(location.search);
+  const width = Number(q.get('width')), height = Number(q.get('height')), tick = Number(q.get('tick'));
+  const response = await fetch(q.get('graph'));
+  if (!response.ok) throw new Error(`Graph HTTP ${response.status}`);
+  const data = await response.json();
+  const native = new NativeUI(data);
+  const frames = new Map();
+  for (const entry of native.describe('bg_anim_skulls', Number.MAX_SAFE_INTEGER)) {
+    const clip = data.clips[entry.id];
+    if (clip?.frames.length > 1 && Number.isFinite(clip.fps) && clip.fps > 0)
+      frames.set(entry.path, Math.floor(tick * clip.fps / 60) % clip.frames.length);
+  }
+  document.querySelector('#stage').innerHTML = native.render(width, height,
+    [{ name: 'bg_anim_skulls', x: width / 2, y: height / 2, scale: Math.max(width / 1024, height / 576) }],
+    { frames }, 'profile-crop-check-', { width, height });
+  await Promise.all([...document.querySelectorAll('#stage image')].map(image => new Promise((resolve, reject) => {
+    if (image.complete && image.naturalWidth) return resolve();
+    image.addEventListener('load', resolve, { once: true });
+    image.addEventListener('error', () => reject(new Error(`Image failed: ${image.href.baseVal}`)), { once: true });
+  })));
+  document.documentElement.dataset.ready = 'true';
+</script>

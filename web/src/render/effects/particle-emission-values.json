@@ -1,0 +1,9 @@
+{
+  "build": {
+    "version": "70.647.1",
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2"
+  },
+  "defaultDurationLimit": -1.0,
+  "sourceBurstComponents": 403,
+  "sourceLoopEmitters": 4
+}

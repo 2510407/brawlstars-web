@@ -1,0 +1,431 @@
+{
+  "apkVersion": "70.647.1",
+  "apkFingerprint": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+  "apkSha256": "6979200a35cb1aafd34037553b5ea80cbb3648de8641c9f45f5bd2778be2ca88",
+  "cacheVersion": "70.820.1",
+  "cacheFingerprint": "15f41bec0b4ef44565550ef0a80aea899c7e70a6",
+  "sourceScope": "Observed downloaded Android cache; local runtime adapter, not a claim of universal/live-server values",
+  "evidence": "research/native/android-target-observation/effective-assets-20261128/comparison.json",
+  "comparisonMethod": "Full ordered CSV rows, including unnamed continuation rows; exact header and row-count equality required",
+  "runtimeCombatPartition": {
+    "path": "web/public/assets/game_data_partition/combat.39e6ad97a1be8c0cbfc5c5face123b4be6cd4e2c36d1649463cd6a6a4d8594cd.json",
+    "sha256": "39e6ad97a1be8c0cbfc5c5face123b4be6cd4e2c36d1649463cd6a6a4d8594cd"
+  },
+  "tables": {
+    "characters": {
+      "apkCsvSha256": "f906f8581cde98c790081355716e8a61aa9371c6a8014626f6303e969366ecc8",
+      "cacheCsvSha256": "e552d64b39b6efd10fce0869b682512fbacc67a32b1d80145d78afb814608913",
+      "cacheCsvSha1": "14cf02b46500982b77473c087bf9c829859f739c",
+      "cacheBytes": 412127,
+      "apkRows": 483,
+      "cacheRows": 483,
+      "changedRows": 4,
+      "changes": [
+        {
+          "rowIndex": 42,
+          "name": "FireDude",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "UltiChargeMul",
+              "apk": "82",
+              "cache": "94"
+            },
+            {
+              "name": "UltiChargeUltiMul",
+              "apk": "53",
+              "cache": "40"
+            }
+          ]
+        },
+        {
+          "rowIndex": 470,
+          "name": "JesterBox",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Hitpoints",
+              "apk": "2250",
+              "cache": "1800"
+            }
+          ]
+        },
+        {
+          "rowIndex": 471,
+          "name": "JesterBoxBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Hitpoints",
+              "apk": "2250",
+              "cache": "1800"
+            }
+          ]
+        },
+        {
+          "rowIndex": 478,
+          "name": "StackerOverchargedPet",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "HealthPromilleLostPerSecond",
+              "apk": "100",
+              "cache": "130"
+            }
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "apkCsvSha256": "70bf6a4431f2f7fb347613fce3bb62e8524fe19b8fd659db7457af015f6eaf50",
+      "cacheCsvSha256": "c27adb95e89693677981449346f1f3c1b90272f52e6c1ad9a0bba3e2ec21cf45",
+      "cacheCsvSha1": "0a75448099f5d8e54b16aff1df2bd87766898ee0",
+      "cacheBytes": 359875,
+      "apkRows": 765,
+      "cacheRows": 765,
+      "changedRows": 14,
+      "changes": [
+        {
+          "rowIndex": 103,
+          "name": "BlowerGadget1WallSkill",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BonusSkillCooldown",
+              "apk": "22000",
+              "cache": "26000"
+            }
+          ]
+        },
+        {
+          "rowIndex": 104,
+          "name": "BlowerGadget1WallSkillBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BonusSkillCooldown",
+              "apk": "22000",
+              "cache": "26000"
+            }
+          ]
+        },
+        {
+          "rowIndex": 131,
+          "name": "FireDudeWeapon",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Damage",
+              "apk": "210",
+              "cache": "180"
+            }
+          ]
+        },
+        {
+          "rowIndex": 132,
+          "name": "FireDudeOverchargedWeapon",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Damage",
+              "apk": "210",
+              "cache": "180"
+            }
+          ]
+        },
+        {
+          "rowIndex": 650,
+          "name": "FutureGirlWeapon",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Damage",
+              "apk": "1000",
+              "cache": "800"
+            }
+          ]
+        },
+        {
+          "rowIndex": 734,
+          "name": "BeamerGadgetSkillSlow",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "DamageForUlti",
+              "apk": "0",
+              "cache": "-1"
+            }
+          ]
+        },
+        {
+          "rowIndex": 735,
+          "name": "BeamerGadgetSkillSlowBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "DamageForUlti",
+              "apk": "0",
+              "cache": "-1"
+            }
+          ]
+        },
+        {
+          "rowIndex": 736,
+          "name": "BeamerGadgetSkillPierce",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "DamageForUlti",
+              "apk": "0",
+              "cache": "-1"
+            }
+          ]
+        },
+        {
+          "rowIndex": 737,
+          "name": "BeamerGadgetSkillPierceBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "DamageForUlti",
+              "apk": "0",
+              "cache": "-1"
+            }
+          ]
+        },
+        {
+          "rowIndex": 741,
+          "name": "TrackerGadgetSkillPushback",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BonusSkillCooldown",
+              "apk": "15000",
+              "cache": "18000"
+            }
+          ]
+        },
+        {
+          "rowIndex": 750,
+          "name": "SpawnerDudeGadget2ExtraPorter",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BonusSkillCooldown",
+              "apk": "22000",
+              "cache": "26000"
+            },
+            {
+              "name": "BooleanAttributes",
+              "apk": "DontSummonOvercharged",
+              "cache": "DontSummonOvercharged;UseWeaponAmmo"
+            }
+          ]
+        },
+        {
+          "rowIndex": 751,
+          "name": "SpawnerDudeGadget2ExtraPorterHeated",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "DontSummonOvercharged",
+              "cache": "DontSummonOvercharged;UseWeaponAmmo"
+            }
+          ]
+        },
+        {
+          "rowIndex": 756,
+          "name": "SpawnerDudeGadget2ExtraPorterOvercharged",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "DontSummonOvercharged",
+              "cache": "DontSummonOvercharged;UseWeaponAmmo"
+            }
+          ]
+        },
+        {
+          "rowIndex": 757,
+          "name": "SpawnerDudeGadget2ExtraPorterOverchargedHeated",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "DontSummonOvercharged",
+              "cache": "DontSummonOvercharged;UseWeaponAmmo"
+            }
+          ]
+        }
+      ]
+    },
+    "projectiles_logic": {
+      "apkCsvSha256": "370d01a731c37065ebc6bc69acdc8375f429bb45a45aef0a3d721dba98572f71",
+      "cacheCsvSha256": "29a342f81c9e2726b9fd0b1702a6ef641d412b5caa07168ac28b752092256c82",
+      "cacheCsvSha1": "669164770ba209e1eaac1257f88e0e07087e20b0",
+      "cacheBytes": 279984,
+      "apkRows": 828,
+      "cacheRows": 828,
+      "changedRows": 5,
+      "changes": [
+        {
+          "rowIndex": 291,
+          "name": "JesterProjectileOverchargeBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "SuperChargeScalePercent",
+              "apk": "",
+              "cache": "65"
+            }
+          ]
+        },
+        {
+          "rowIndex": 292,
+          "name": "JesterProjectileSPOverchargeBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "SuperChargeScalePercent",
+              "apk": "",
+              "cache": "65"
+            }
+          ]
+        },
+        {
+          "rowIndex": 301,
+          "name": "JesterProjectileSPSlowOverchargeBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "SuperChargeScalePercent",
+              "apk": "",
+              "cache": "65"
+            }
+          ]
+        },
+        {
+          "rowIndex": 302,
+          "name": "JesterProjectileSPPoisonOverchargeBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "SuperChargeScalePercent",
+              "apk": "",
+              "cache": "65"
+            }
+          ]
+        },
+        {
+          "rowIndex": 303,
+          "name": "JesterProjectileSPHealOverchargeBuddy",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "SuperChargeScalePercent",
+              "apk": "",
+              "cache": "65"
+            }
+          ]
+        }
+      ]
+    },
+    "area_effects_logic": {
+      "apkCsvSha256": "1706c2691f94db8a12de7f4f2d451a59aae8cac92cd18310578a6ccc81957b8d",
+      "cacheCsvSha256": "3cfdd40e1ee82949a819f0cacc9cf56ac478ffdeff20369f901f759c0f8de050",
+      "cacheCsvSha1": "88d7313ddbc399039a0fe4985b7a4ce4508eb37e",
+      "cacheBytes": 259534,
+      "apkRows": 909,
+      "cacheRows": 909,
+      "changedRows": 7,
+      "changes": [
+        {
+          "rowIndex": 140,
+          "name": "BullStunArea",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "",
+              "cache": "OnlyApplyStatusOnTrigger"
+            }
+          ]
+        },
+        {
+          "rowIndex": 171,
+          "name": "PullRopeStun",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "",
+              "cache": "OnlyApplyStatusOnTrigger"
+            }
+          ]
+        },
+        {
+          "rowIndex": 172,
+          "name": "PullRopeStunOvercharge",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "",
+              "cache": "OnlyApplyStatusOnTrigger"
+            }
+          ]
+        },
+        {
+          "rowIndex": 183,
+          "name": "IceDudeGadgetIceGrenadeFreezeApply",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "CustomValue2",
+              "apk": "500",
+              "cache": "400"
+            }
+          ]
+        },
+        {
+          "rowIndex": 205,
+          "name": "KickerDudeSweepStun",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "BooleanAttributes",
+              "apk": "",
+              "cache": "OnlyApplyStatusOnTrigger"
+            }
+          ]
+        },
+        {
+          "rowIndex": 865,
+          "name": "FrogWizardRecallTriangle",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "InnerRadiusDamagePercent",
+              "apk": "70",
+              "cache": "60"
+            }
+          ]
+        },
+        {
+          "rowIndex": 866,
+          "name": "FrogWizardHealingGadgetTriangle",
+          "runtimeRepresented": true,
+          "fields": [
+            {
+              "name": "Damage",
+              "apk": "-2000",
+              "cache": "-1500"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "unportedChanges": []
+}

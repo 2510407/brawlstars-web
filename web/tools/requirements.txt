@@ -1,0 +1,3 @@
+# Publication tooling only; npm start uses Node's built-in Zstandard decoder.
+zstandard==0.25.0
+Pillow==11.2.1

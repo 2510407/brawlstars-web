@@ -1,0 +1,21 @@
+{
+  "build": {
+    "version": "70.647.1",
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2"
+  },
+  "sourceSha256": "5d84a93ecfd3b61710cb1f44a198dd0544a8839e98e03523c91d3140138fc812",
+  "graphSha256": "85962ba04d32969c176de6593d42cf27ea99ab5305399527139a4252bbe27b70",
+  "frameCount": 553,
+  "fps": 60,
+  "labels": {
+    "Brawl_intro": 0,
+    "Brawler_intro": 159,
+    "brawl_sound": 487
+  },
+  "countdownFrames": 369,
+  "duration": 9.216666221618652,
+  "trainingDuration": 5.416666507720947,
+  "millisecondsSlope": -0.0010000000474974513,
+  "phaseSlope": -0.10849910229444504,
+  "countdownSlope": -0.16713093221187592
+}

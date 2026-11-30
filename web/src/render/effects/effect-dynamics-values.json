@@ -1,0 +1,749 @@
+{
+  "build": {
+    "version": "70.647.1",
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2"
+  },
+  "noise": {
+    "yStride": 198491317,
+    "zStride": 6542989,
+    "first": 3039394381,
+    "offset": 1759714724,
+    "last": 458671337,
+    "unit": 4.656612873077393e-10,
+    "seed": 0
+  },
+  "bone": {
+    "worldUnits": 300,
+    "heightProjection": 0.6000000238418579
+  },
+  "actors": {
+    "fury": {
+      "path": "/assets/models/fury.glb",
+      "modelSha256": "bca0ed1d4e9c42e7e7578da4633790c33669fcba56b8c3d8f2fbeb5b68fa3b8c",
+      "root": "CHARACTER",
+      "bones": {
+        "sphere_out_0_s": 47
+      }
+    },
+    "mender": {
+      "path": "/assets/models/mender.glb",
+      "modelSha256": "034e644f02d6b8fe1b8865f0dd57b2f25b65824b61658b0df3adfff68bc4901d",
+      "root": "CHARACTER",
+      "bones": {
+        "beam_fx_s": 108
+      }
+    }
+  },
+  "effects": {
+    "glowbert_def_atk": {
+      "version": 0,
+      "loop": true,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "beam_fx_s",
+      "space": 0,
+      "enemy": "glowbert_def_atk_red | 5ec32618-5e87-e982-1e07-5fba082589d2",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk | 74a843a2-7d22-0ccb-dd47-f6eebc706c4e",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Glowbert_Atk_Sfx",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkle_02 | 74a843a2-395f-97ba-5933-655e60d94390",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkle_01 | 74a843a2-805a-97b7-402e-655e60d64390",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkles | 74a843a2-2f84-5165-8f90-0cb9f4c8701a",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    },
+    "glowbert_def_atk_beam_base": {
+      "version": 0,
+      "loop": true,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": -50,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "beam_fx_s",
+      "space": 0,
+      "enemy": "glowbert_def_atk_beam_base_red | 5ec32618-ca6f-202b-2afa-ebc2e6a2af22",
+      "china": "",
+      "components": [
+        {
+          "type": "MovieClip",
+          "groundBasis": true,
+          "fakeObject3D": false,
+          "delay": 0,
+          "layer": 5,
+          "scale": [
+            1.0,
+            0.30000001192092896
+          ],
+          "targetedAnimation": true,
+          "targetOffsetZ": 0,
+          "sc": "sc/effects_brawler_glowbert.sc | 4b18244b-6bd5-c38b-cb10-418df5a4de71",
+          "clip": "glowbert_def_atk_beam | 49e9c85e-8426-4315-bbb9-ec4735dd8296"
+        }
+      ]
+    },
+    "glowbert_def_atk_beam_base_red": {
+      "version": 0,
+      "loop": true,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": -50,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "beam_fx_s",
+      "space": 0,
+      "enemy": "",
+      "china": "",
+      "components": [
+        {
+          "type": "MovieClip",
+          "groundBasis": true,
+          "fakeObject3D": false,
+          "delay": 0,
+          "layer": 5,
+          "scale": [
+            1.0,
+            0.30000001192092896
+          ],
+          "targetedAnimation": true,
+          "targetOffsetZ": 0,
+          "sc": "sc/effects_brawler_glowbert.sc | 4b18244b-6bd5-c38b-cb10-418df5a4de71",
+          "clip": "glowbert_def_atk_beam_red | 49e9c85e-3687-4249-a353-a64b9d976618"
+        }
+      ]
+    },
+    "glowbert_def_atk_red": {
+      "version": 0,
+      "loop": true,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "beam_fx_s",
+      "space": 0,
+      "enemy": "",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_red | 74a843a2-cd93-1370-adf0-7d1c912fb298",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Glowbert_Atk_Sfx",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkle_02_red | 74a843a2-a152-d6d0-4109-6aa12fe3f0e2",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkle_01_red | 74a843a2-3413-8008-b4ab-c5af512bb432",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Emitter",
+          "emitter": "glowbert_def_atk_twinkles_red | 74a843a2-0770-93f2-6729-bac83f71f7b8",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    },
+    "ziggy_def_atk": {
+      "version": 0,
+      "loop": false,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "sphere_out_0_s",
+      "space": 0,
+      "enemy": "ziggy_def_atk_red | 5ec32618-bdcf-a126-3d03-e686b10ea9a7",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_atk | 74a843a2-cfe5-5532-4f64-28b0811c8f60",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Ziggy_Atk",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_atk_elec | 74a843a2-f5a6-9ce7-5537-00ef3cf774ab",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.25,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    },
+    "ziggy_def_atk_red": {
+      "version": 0,
+      "loop": false,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "sphere_out_0_s",
+      "space": 0,
+      "enemy": "",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_atk_red | 74a843a2-e72b-16cd-27e1-4fe04c65702a",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Ziggy_Atk",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_atk_elec_red | 74a843a2-f538-d4b2-d580-2f18deb2af60",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.25,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    },
+    "ziggy_def_oc_ulti": {
+      "version": 0,
+      "loop": false,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "sphere_out_0_s",
+      "space": 0,
+      "enemy": "ziggy_def_oc_ulti_red | 5ec32618-5e27-63e8-fe65-5cf81136a7d1",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_oc_ulti | 74a843a2-e8ae-939d-c8f9-9fc153c319ef",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Ziggy_Ulti",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_oc_ulti_elec | 74a843a2-e0b1-12c0-80ac-aa2089a2f9d4",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.25,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    },
+    "ziggy_def_oc_ulti_red": {
+      "version": 0,
+      "loop": false,
+      "followParent": true,
+      "followParentAngle": false,
+      "angleToSpawnOffset": false,
+      "ignoreInitialAngle": false,
+      "shakeOwn": 0,
+      "shakeOthers": 0,
+      "hapticOwn": 0,
+      "hapticOthers": 0,
+      "effectZ": 0,
+      "useForcedZ": false,
+      "forcedZ": 0,
+      "followBone": "sphere_out_0_s",
+      "space": 0,
+      "enemy": "",
+      "china": "",
+      "components": [
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_oc_ulti_red | 74a843a2-2cce-4912-0cd2-8020530512c3",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.0,
+          "useParentSpace": false,
+          "useParentAngle": false
+        },
+        {
+          "type": "Sound",
+          "delay": 0,
+          "sound": "Ziggy_Ulti",
+          "studio": false,
+          "bank": "",
+          "soundEvent": "",
+          "params": []
+        },
+        {
+          "type": "Emitter",
+          "emitter": "ziggy_def_oc_ulti_elec_red | 74a843a2-548f-c087-f4db-680d0844180d",
+          "delay": 0,
+          "layer": 5,
+          "fakeObject3D": false,
+          "groundBasis": false,
+          "scale": 1.25,
+          "useParentSpace": false,
+          "useParentAngle": false
+        }
+      ]
+    }
+  },
+  "curlEmitters": {
+    "draco_def_ulti_use_confetti": {
+      "emitter": {
+        "components": [
+          {
+            "__class": "SpawnRate",
+            "duration": 0.10000000149011612,
+            "durationJitter": 0.0,
+            "infinite": false,
+            "spawnRate": 60.0,
+            "spawnRateJitter": 0.0
+          },
+          {
+            "__class": "SpawnLocation",
+            "spawnMaxSize": 0.44999998807907104,
+            "spawnMinSize": 0.4000000059604645,
+            "spawnShape": 1
+          },
+          {
+            "__class": "SpawnCone",
+            "direction": [
+              0.0,
+              -1.0,
+              1.0
+            ],
+            "directionJitterAngle": 60.0,
+            "velocity": 9.0,
+            "velocityJitter": 3.0
+          },
+          {
+            "__class": "Deceleration",
+            "deceleration": [
+              14.0,
+              14.0,
+              11.0
+            ]
+          },
+          {
+            "__class": "CurlNoise",
+            "frequency": 5.0,
+            "strength": 20.0
+          }
+        ],
+        "emitterDelay": 0.0,
+        "emitterLoop": false,
+        "followEmitter": false,
+        "gravity": [
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "lifetime": 1.0,
+        "lifetimeJitter": 0.5,
+        "mass": 1.0,
+        "maxParticleCount": 20,
+        "spawnPointOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.2000000476837158
+        }
+      },
+      "emitterDataVersion": 2,
+      "enemyVersion": "",
+      "movieclip": [
+        {
+          "name": "particle_confetti_1",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "confetti_blue",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_line05",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_7",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_3",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "confetti_yellow",
+          "swf": "sc/effects_brawler.sc"
+        }
+      ],
+      "render": {
+        "alpha": 1.0,
+        "alphaFadeout": 0.0,
+        "angle": 0.0,
+        "angleJitter": 360.0,
+        "billboardAlign": 0,
+        "billboardInheritScale": false,
+        "blendMode": 0,
+        "color": [
+          0.0,
+          0.6223958730697632,
+          0.0078125,
+          0.9869792461395264,
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "enable_gradient": false,
+        "globalScale": 1.0,
+        "loopMovieClip": true,
+        "orientToDirection": false,
+        "rotationSpeed": 0.0,
+        "rotationSpeedJitter": 120.0,
+        "scale": [
+          0.7395833730697632,
+          -0.6197916269302368,
+          1.0,
+          -0.020833313465118408,
+          0.25,
+          0.05000000074505806
+        ],
+        "scaleJitter": 0.029999999329447746,
+        "stretch": [
+          1.0,
+          1.0
+        ],
+        "tailLength": 0.0,
+        "tailLengthJitter": 0.0,
+        "trailDuration": 0.0,
+        "trailEnabled": false,
+        "trailHeadOrTails": false,
+        "trailImage": "",
+        "trailWidth": 1.0
+      }
+    },
+    "draco_def_ulti_use_confetti_red": {
+      "emitter": {
+        "components": [
+          {
+            "__class": "SpawnRate",
+            "duration": 0.10000000149011612,
+            "durationJitter": 0.0,
+            "infinite": false,
+            "spawnRate": 60.0,
+            "spawnRateJitter": 0.0
+          },
+          {
+            "__class": "SpawnLocation",
+            "spawnMaxSize": 0.44999998807907104,
+            "spawnMinSize": 0.4000000059604645,
+            "spawnShape": 1
+          },
+          {
+            "__class": "SpawnCone",
+            "direction": [
+              0.0,
+              -1.0,
+              1.0
+            ],
+            "directionJitterAngle": 60.0,
+            "velocity": 9.0,
+            "velocityJitter": 3.0
+          },
+          {
+            "__class": "Deceleration",
+            "deceleration": [
+              14.0,
+              14.0,
+              11.0
+            ]
+          },
+          {
+            "__class": "CurlNoise",
+            "frequency": 5.0,
+            "strength": 20.0
+          }
+        ],
+        "emitterDelay": 0.0,
+        "emitterLoop": false,
+        "followEmitter": false,
+        "gravity": [
+          0.0,
+          0.0,
+          -20.0
+        ],
+        "lifetime": 1.0,
+        "lifetimeJitter": 0.5,
+        "mass": 1.0,
+        "maxParticleCount": 20,
+        "spawnPointOffset": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.2000000476837158
+        }
+      },
+      "emitterDataVersion": 2,
+      "enemyVersion": "",
+      "movieclip": [
+        {
+          "name": "particle_confetti_4",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "confetti_red",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_line07",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_5",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "particle_confetti_6",
+          "swf": "sc/effects_brawler.sc"
+        },
+        {
+          "name": "confetti_yellow",
+          "swf": "sc/effects_brawler.sc"
+        }
+      ],
+      "render": {
+        "alpha": 1.0,
+        "alphaFadeout": 0.0,
+        "angle": 0.0,
+        "angleJitter": 360.0,
+        "billboardAlign": 0,
+        "billboardInheritScale": false,
+        "blendMode": 0,
+        "color": [
+          0.0,
+          0.6223958730697632,
+          0.0078125,
+          0.9869792461395264,
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "enable_gradient": false,
+        "globalScale": 1.0,
+        "loopMovieClip": true,
+        "orientToDirection": false,
+        "rotationSpeed": 0.0,
+        "rotationSpeedJitter": 120.0,
+        "scale": [
+          0.7395833730697632,
+          -0.6197916269302368,
+          1.0,
+          -0.020833313465118408,
+          0.25,
+          0.05000000074505806
+        ],
+        "scaleJitter": 0.029999999329447746,
+        "stretch": [
+          1.0,
+          1.0
+        ],
+        "tailLength": 0.0,
+        "tailLengthJitter": 0.0,
+        "trailDuration": 0.0,
+        "trailEnabled": false,
+        "trailHeadOrTails": false,
+        "trailImage": "",
+        "trailWidth": 1.0
+      }
+    }
+  }
+}

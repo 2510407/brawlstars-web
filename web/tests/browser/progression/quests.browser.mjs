@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { chromium } from '@playwright/test';
+
+const CONFIG = { url: process.env.BRAWL_URL ?? 'http://127.0.0.1:5173', output: 'test-results/quests', timeout: 60000 };
+const report = { status: 'running', checks: [], errors: [], failures: [], expectedFailures: [], nativeAndroidComparison: 'unrun', activeQuestProgress: 'fictional daily and monthly objectives derive from ranked profile match history and persist their schedule separately from reward receipts' };
+await mkdir(CONFIG.output, { recursive: true });
+const browser = await chromium.launch({ headless: true }); let page;
+try {
+  page = await browser.newPage({ viewport: { width: 1440, height: 900 } }); page.setDefaultTimeout(CONFIG.timeout);
+  page.on('pageerror', e => report.errors.push(e.message));
+  page.on('response', r => { if (r.status() >= 400) (r.status() === 500 && r.url().endsWith('/quests/data.json') ? report.expectedFailures : report.failures).push(`${r.status()} ${r.url()}`); });
+  await page.goto(CONFIG.url); await page.waitForSelector('.native-home');
+  const questButton = '[data-native-path="mainscreen_hud_bottom_left/button_quests"]';
+  const lockedImages = await page.locator(`${questButton} use`).evaluateAll(nodes => nodes.map(n => n.getAttribute('href')?.match(/shape-\d+$/)?.[0]));
+  await page.locator(questButton).click(); await page.waitForSelector('.native-notice');
+  assert.match(await page.locator('.native-notice').textContent(), /Reach 40 Trophies/);
+  assert.equal(await page.locator('.native-quests').count(), 0); await page.keyboard.press('Escape');
+  await page.evaluate(async () => {
+    const { store } = window.__brawl; const response = await fetch('/assets/native/trophy_world_common/data.json'); const data = await response.json();
+    store.value.statistics.highestTrophies = 75; store.value.trophies.shelly = 75; store.save();
+    for (let index = 1; index <= 5; index++) await store.claimTrophyReward(data.milestones, index);
+    while (store.value.progression.pendingRewards?.length) await store.acknowledgeTrophyReward(data.milestones, store.value.progression.pendingRewards[0].index);
+    window.dispatchEvent(new Event('resize'));
+  });
+  await page.locator(questButton).click(); await page.waitForSelector('.native-notice');
+  assert.match(await page.locator('.native-notice').textContent(), /Claim Quests from the Trophy Road/); await page.keyboard.press('Escape');
+  report.checks.push('Source locked lobby frame and distinct below-threshold / reached-but-unclaimed messages');
+  await page.locator('[data-action="trophies"]').click(); await page.waitForSelector('[data-milestone="6"]');
+  const before = await page.evaluate(() => JSON.stringify(window.__brawl.store.value.progression));
+  await page.evaluate(() => { window.__questSetItem = Storage.prototype.setItem; Storage.prototype.setItem = function(key, value) { if (key === 'brawlstars.dev.profile.v1') throw new DOMException('fixture quota', 'QuotaExceededError'); return window.__questSetItem.call(this, key, value); }; });
+  await page.locator('[data-milestone="6"]').click(); await page.waitForSelector('.native-trophy-notice');
+  assert.match(await page.locator('.native-trophy-notice').textContent(), /Could not save/);
+  assert.equal(await page.evaluate(() => JSON.stringify(window.__brawl.store.value.progression)), before);
+  await page.evaluate(() => { Storage.prototype.setItem = window.__questSetItem; delete window.__questSetItem; });
+  await page.keyboard.press('Escape'); await page.locator('[data-milestone="6"]').click();
+  await page.waitForFunction(() => window.__brawl.store.value.progression.claimed.length === 6);
+  const balances = await page.evaluate(() => window.__brawl.store.value.progression.balances);
+  assert.deepEqual(balances, JSON.parse(before).balances); await page.keyboard.press('Escape');
+  assert.notDeepEqual(await page.locator(`${questButton} use`).evaluateAll(nodes => nodes.map(n => n.getAttribute('href')?.match(/shape-\d+$/)?.[0])), lockedImages);
+  await page.reload(); await page.waitForSelector('.native-home');
+  assert.deepEqual(await page.evaluate(() => window.__brawl.store.value.progression.claimed), [1, 2, 3, 4, 5, 6]);
+  report.checks.push('Actual TM_6 UI claim rolls back on quota failure, retries once, preserves currency balances and survives reload');
+
+  await page.route('**/assets/native/quests/data.json', route => route.fulfill({ status: 500, body: 'Induced quest data failure' }), { times: 1 });
+  await page.locator(questButton).click(); await page.waitForSelector('.native-notice');
+  assert.match(await page.locator('.native-notice').textContent(), /HTTP 500/); assert.equal(await page.locator('.native-quests').count(), 0); await page.keyboard.press('Escape');
+  const wrong = JSON.parse(await readFile('public/assets/native/quests/data.json', 'utf8')); wrong.unlocks.daily.TrophyCount = '20';
+  await page.route('**/assets/native/quests/data.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(wrong) }), { times: 1 });
+  await page.locator(questButton).click(); await page.waitForSelector('.native-notice');
+  assert.match(await page.locator('.native-notice').textContent(), /unlock is invalid/); assert.equal(await page.locator('.native-quests').count(), 0); await page.keyboard.press('Escape');
+  let release; const gate = new Promise(resolve => { release = resolve; });
+  const response = page.waitForResponse(r => r.url().endsWith('/quests/data.json') && r.status() === 200);
+  await page.route('**/assets/native/quests/data.json', async route => { await gate; await route.continue(); }, { times: 1 });
+  await page.locator(questButton).click(); await page.waitForSelector('.asset-loading');
+  await page.locator('[data-action="cancel-load"]').click(); release(); await (await response).finished();
+  assert.equal(await page.locator('.native-quests').count(), 0);
+  await page.locator(questButton).click(); await page.waitForSelector('.native-quests');
+  assert.match(await page.locator('.native-quests').textContent(), /QUESTS/);
+  assert.match(await page.locator('.native-quests').textContent(), /FINISH|WIN|GET|PLAY/);
+  assert.match(await page.locator('.native-quests').textContent(), /230/);
+  assert.doesNotMatch(await page.locator('.native-quests').textContent(), /<THIS_SEASON>|<NEXT_SEASON>|completed all|No quest season is connected/);
+  assert.equal(await page.locator('.native-quests [data-action*="reroll"]').count(), 0);
+  await page.screenshot({ path: `${CONFIG.output}/desktop.png` });
+  report.checks.push('HTTP and schema failures block publication; cancelled acquisition cannot commit; clean retry displays source quest backdrop and local daily objectives');
+  await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(120);
+  const empty = page.locator('.native-quest-columns > div').first(); const bounds = await empty.boundingBox();
+  assert.ok(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= 845 && bounds.y + bounds.height <= 391);
+  await page.screenshot({ path: `${CONFIG.output}/landscape.png` });
+  await page.locator('.native-quests [data-action="close"]').click(); assert.equal(await page.locator('.native-quests').count(), 0);
+  await page.locator(questButton).focus(); await page.keyboard.press('Enter'); await page.waitForSelector('.native-quests');
+  await page.keyboard.press('Escape'); assert.equal(await page.locator('.native-quests').count(), 0);
+  assert.equal(await page.evaluate(selector => document.activeElement?.matches(selector), questButton), true);
+  assert.deepEqual(await page.evaluate(() => window.__brawl.store.value.progression.balances), balances);
+  report.checks.push('Landscape resize, source header close, keyboard reopen/Escape and focus restoration preserve the receipt and wallet');
+  assert.deepEqual(report.errors, []); assert.deepEqual(report.failures, []); report.status = 'passed';
+} catch (error) { report.status = 'failed'; report.error = String(error); if (page) await page.screenshot({ path: `${CONFIG.output}/failure.png` }).catch(() => {}); throw error; }
+finally { await writeFile(`${CONFIG.output}/verification.json`, JSON.stringify(report, null, 2)); await browser.close(); console.log(JSON.stringify(report)); }

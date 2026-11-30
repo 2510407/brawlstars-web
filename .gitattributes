@@ -1,0 +1,6 @@
+* text=auto eol=lf
+web/assets/*.json linguist-generated=true
+web/src/render/generated/** linguist-generated=true
+web/src/**/*-values.json linguist-generated=true
+web/src/render/actors/skin-actor-packages.ts linguist-generated=true
+web/tests/fixtures/workspace/manifest.json linguist-generated=true

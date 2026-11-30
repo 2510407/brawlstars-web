@@ -1,0 +1,15 @@
+{
+  "build": {
+    "version": "70.647.1",
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2"
+  },
+  "pixelsToNativeWorld": 6.25,
+  "positionScaleNative": [
+    300.0,
+    -300.0,
+    180.0
+  ],
+  "angleOffset": 180.0,
+  "worldUnits": 300,
+  "radiansToDegrees": 57.2957763671875
+}

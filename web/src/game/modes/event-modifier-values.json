@@ -1,0 +1,13 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "elfSha256": "ec549efe54b89a06c11a11e48f89bae109c954aa4871aad8611d5a850102ca74",
+  "globalsCsvSha256": "08fdfc84e056b0f5ed6f5f868f7eec0bb877abbf4544450799f4aad2a7862298",
+  "fastSuperCharge": {
+    "index": 13,
+    "numerator": 200,
+    "denominator": 100
+  }
+}

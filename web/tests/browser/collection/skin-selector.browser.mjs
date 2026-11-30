@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import { chromium } from '@playwright/test';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+const base = process.env.BRAWL_URL ?? 'http://127.0.0.1:5174';
+const output = process.env.BRAWL_OUTPUT ?? 'test-results/skin-selector';
+await mkdir(output, { recursive: true });
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+const report = { status: 'running', base, errors: [], warnings: [], checks: [] };
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+report.runnerSha256 = hash(await readFile(new URL(import.meta.url)));
+report.sourceSha256 = Object.fromEntries(await Promise.all(['src/main.ts', 'src/ui/collection/native-skin-selector.ts',
+  'src/render/actors/skin-selector-thumbnails.ts', 'src/render/actors/skin-selector-thumbnail-packages.ts',
+  'src/render/actors/skin-selector-portrait-packages.ts', 'src/render/actors/skin-actors.ts', 'src/render/actors/skin-actor-packages.ts',
+  'src/platform/profile/profile.ts', 'src/platform/profile/skin-profile.ts', 'src/platform/profile/skin-selector-account.ts',
+  'src/platform/profile/equipped-skin.ts'].map(async path => [path, hash(await readFile(path))])));
+const pendingRequests = new Set();
+page.on('request', request => pendingRequests.add(request.url()));
+page.on('requestfinished', request => pendingRequests.delete(request.url()));
+page.on('requestfailed', request => pendingRequests.delete(request.url()));
+page.setDefaultTimeout(60000);
+page.on('pageerror', error => report.errors.push(error.message));
+page.on('console', message => { if (message.type() === 'warning' && message.text().includes('portrait')) report.warnings.push(message.text()); });
+try {
+  await page.addInitScript(() => {
+    if (!localStorage.getItem('brawlstars.dev.profile.v1')) localStorage.setItem('brawlstars.dev.profile.v1', JSON.stringify({ version: 1, selected: 'bull', sound: false, music: false,
+      skinPossession: { sourceBuild: { version: '70.647.1', fingerprint: 'da3625411bc9a15c661ab761f5e716cc4c8f9ff2', apkSha256: '6979200a35cb1aafd34037553b5ea80cbb3648de8641c9f45f5bd2778be2ca88' }, ownedSkinNames: ['BullGuyFootbull'] },
+      skinPreferences: { selectedSkinByBrawler: {} } }));
+  });
+  await page.goto(base); await page.waitForSelector('.native-home');
+  const entry = await page.locator('script[type=module][src]:not([src="/@vite/client"])').first().getAttribute('src');
+  report.entry = entry; report.entrySha256 = hash(await (await page.request.get(new URL(entry, base).href)).body());
+  await page.locator('[data-action=brawlers]').click();
+  await page.locator('#brawler-search').fill('bull');
+  await page.locator('.native-brawler-card[data-value=bull]').click();
+  await page.waitForSelector('.native-brawler-detail');
+  const openingStarted = Date.now();
+  await page.locator('[data-action=skin-selector]').click();
+  await page.waitForSelector('.native-skin-selector');
+  console.log('Selector opened');
+  const card = name => page.locator(`[data-selector-skin="${name}"]`);
+  assert.equal(await page.locator('[data-selector-skin]').count(), 20);
+  const image = name => card(name).locator('[data-native-path="skin_selector_item_container/reward_item/hero_ph"] image');
+  await image('BullGuyDefault').waitFor(); await image('BullGuyFootbull').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('.native-skin-selector [data-native-path="skin_selector_item_container/reward_item/hero_ph"] image').length === 20);
+  report.allPortraitsReadyMs = Date.now() - openingStarted;
+  console.log('Base and equipped-skin portraits loaded');
+  console.log(await card('BullGuyFootbull').evaluate(element => {
+    const r = element.getBoundingClientRect(), list = element.closest('.native-skin-selector-list');
+    return { card: [r.x, r.y, r.width, r.height], visibility: getComputedStyle(element).visibility,
+      list: [list.scrollTop, list.scrollHeight, list.clientHeight], overflow: getComputedStyle(list).overflow };
+  }));
+  assert.equal(await card('BullGuyDefault').getAttribute('data-selected'), 'true');
+  assert.match(await card('BullGuyFootbull').textContent(), /TOUCHDOWN\s*BULL/);
+  assert.equal(await card('BullDudeAlleycat').getAttribute('aria-disabled'), 'false');
+  assert.equal(await card('BullDudeAlleycat').getAttribute('data-owned'), 'false', 'local unlock does not claim account ownership');
+  await image('BullDudeAlleycat').waitFor();
+  await page.locator('.native-skin-selector-list').evaluate(element => { element.scrollTop = 0; });
+  if (process.env.BRAWL_SKIP_CAPTURE !== '1') await page.screenshot({ path: `${output}/bull-selector.png` });
+  report.checks.push('Native cards, source-camera portraits, and local availability render independently from inventory ownership');
+  const list = page.locator('.native-skin-selector-list');
+  await list.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  assert.ok(await list.evaluate(element => element.scrollTop > 0));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelectorAll('.native-skin-selector [data-native-path="skin_selector_item_container/reward_item/hero_ph"] image').length === 20);
+  await list.evaluate(element => { element.scrollTop = element.scrollHeight; });
+  assert.ok(await list.evaluate(element => element.scrollTop > 0 || element.scrollHeight <= element.clientHeight));
+  assert.equal(await card('BullGuyStrange').getAttribute('aria-disabled'), 'false');
+  assert.equal(await card('BullGuyStrange').getAttribute('data-owned'), 'false');
+  if (process.env.BRAWL_SKIP_CAPTURE !== '1') await page.screenshot({ path: `${output}/portrait-selector-scrolled.png` });
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await list.evaluate(element => { element.scrollTop = 0; });
+  report.checks.push('Resize retains all portrait URLs and the list scrolls through the final skin');
+  const inventoryBeforeLocalEquip = await page.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')).skinPossession);
+  await card('BullDudeAlleycat').click();
+  await page.waitForSelector('.native-skin-selector', { state: 'detached' });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')).skinPreferences.selectedSkinByBrawler.bull === 'BullDudeAlleycat');
+  const afterLocalEquip = await page.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')));
+  assert.deepEqual(afterLocalEquip.skinPossession, inventoryBeforeLocalEquip, 'local equipping must not change explicit inventory');
+  if (process.env.BRAWL_SKIP_CAPTURE !== '1') await page.screenshot({ path: `${output}/equipped-alleycat.png` });
+  report.checks.push('A previously unowned local skin equips and persists without changing the Android inventory');
+  await page.reload(); await page.waitForSelector('.native-home');
+  const reloadedProfile = await page.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')));
+  assert.equal(reloadedProfile.localSkinUnlockPolicy.kind, 'all-catalogue-skins');
+  assert.equal(reloadedProfile.skinPreferences.selectedSkinByBrawler.bull, 'BullDudeAlleycat');
+  assert.deepEqual(reloadedProfile.skinPossession, inventoryBeforeLocalEquip);
+  await page.locator('[data-action=brawlers]').click();
+  await page.locator('#brawler-search').fill('bull');
+  await page.locator('.native-brawler-card[data-value=bull]').click();
+  await page.waitForSelector('.native-brawler-detail');
+  await page.locator('[data-action=skin-selector]').click(); await page.waitForSelector('.native-skin-selector');
+  assert.equal(await card('BullDudeAlleycat').getAttribute('data-selected'), 'true');
+  assert.equal(await card('BullDudeAlleycat').getAttribute('aria-disabled'), 'false');
+  assert.equal(await card('BullDudeAlleycat').getAttribute('data-owned'), 'false');
+  await image('BullDudeAlleycat').waitFor();
+  report.checks.push('Existing profile reload restores local unlocks and the unowned skin selection');
+  await card('BullGuyFootbull').click();
+  console.log('Owned skin clicked');
+  await page.waitForSelector('.native-skin-selector', { state: 'detached' });
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')).skinPreferences.selectedSkinByBrawler.bull === 'BullGuyFootbull');
+  assert.match(await page.locator('.native-brawler-detail').textContent(), /TOUCHDOWN/);
+  if (process.env.BRAWL_SKIP_CAPTURE !== '1') await page.screenshot({ path: `${output}/equipped-footbull.png` });
+  report.checks.push('Selecting an owned skin commits the preference and updates the existing hero');
+  await page.locator('[data-action=skin-selector]').click(); await page.waitForSelector('.native-skin-selector');
+  await card('BullGuyDefault').click(); await page.waitForSelector('.native-skin-selector', { state: 'detached' });
+  await page.waitForFunction(() => !JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')).skinPreferences?.selectedSkinByBrawler.bull);
+  await page.keyboard.press('Escape'); await page.waitForSelector('.native-collection');
+  report.checks.push('Base skin reset clears only the equipped preference and Back restores the retained collection');
+
+  const freshContext = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  const freshPage = await freshContext.newPage();
+  freshPage.setDefaultTimeout(60000);
+  freshPage.on('pageerror', error => report.errors.push(`fresh profile: ${error.message}`));
+  await freshPage.goto(base); await freshPage.waitForSelector('.native-home');
+  const newProfile = await freshPage.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')));
+  assert.equal(newProfile.localSkinUnlockPolicy.kind, 'all-catalogue-skins');
+  assert.equal(newProfile.skinPossession, undefined);
+  await freshPage.locator('[data-action=brawlers]').click();
+  await freshPage.locator('#brawler-search').fill('bull');
+  await freshPage.locator('.native-brawler-card[data-value=bull]').click();
+  await freshPage.waitForSelector('.native-brawler-detail');
+  await freshPage.locator('[data-action=skin-selector]').click(); await freshPage.waitForSelector('.native-skin-selector');
+  assert.equal(await freshPage.locator('[data-selector-skin]').count(), 20);
+  const freshAlleycat = freshPage.locator('[data-selector-skin="BullDudeAlleycat"]');
+  assert.equal(await freshAlleycat.getAttribute('aria-disabled'), 'false');
+  assert.equal(await freshAlleycat.getAttribute('data-owned'), 'false');
+  await freshPage.locator('[data-selector-skin="BullDudeAlleycat"] [data-native-path="skin_selector_item_container/reward_item/hero_ph"] image').waitFor();
+  await freshAlleycat.click(); await freshPage.waitForSelector('.native-skin-selector', { state: 'detached' });
+  await freshPage.waitForFunction(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')).skinPreferences.selectedSkinByBrawler.bull === 'BullDudeAlleycat');
+  const freshSaved = await freshPage.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')));
+  assert.equal(freshSaved.localSkinUnlockPolicy.kind, 'all-catalogue-skins');
+  assert.equal(freshSaved.skinPossession, undefined);
+  await freshPage.reload(); await freshPage.waitForSelector('.native-home');
+  const freshReloaded = await freshPage.evaluate(() => JSON.parse(localStorage.getItem('brawlstars.dev.profile.v1')));
+  assert.equal(freshReloaded.localSkinUnlockPolicy.kind, 'all-catalogue-skins');
+  assert.equal(freshReloaded.skinPreferences.selectedSkinByBrawler.bull, 'BullDudeAlleycat');
+  assert.equal(freshReloaded.skinPossession, undefined);
+  report.checks.push('Fresh profile unlock and unowned choice persist across reload without adding an inventory slice');
+  await freshContext.close();
+  assert.deepEqual(report.errors, []); report.status = 'passed';
+} catch (error) { report.status = 'failed'; report.failure = String(error.stack ?? error); report.pendingRequests = [...pendingRequests]; report.portraits = await page.locator('[data-selector-skin]').evaluateAll(nodes => nodes.map(node => ({name: node.dataset.selectorSkin, phase: node.dataset.portraitPhase, images: node.querySelectorAll('image').length}))).catch(() => []); process.exitCode = 1; if (process.env.BRAWL_SKIP_CAPTURE !== '1') await page.screenshot({ path: `${output}/failure.png`, timeout: 15000 }).catch(() => {}); }
+finally { await writeFile(`${output}/verification.json`, JSON.stringify(report, null, 2)); await browser.close(); console.log(JSON.stringify(report)); }

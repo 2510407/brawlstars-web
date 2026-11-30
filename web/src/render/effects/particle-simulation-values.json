@@ -1,0 +1,14 @@
+{
+  "build": {
+    "version": "70.647.1",
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2"
+  },
+  "step": 0.01666666753590107,
+  "maximumFrameDelta": 2.0,
+  "turnPerWord": 1.462918119976564e-09,
+  "radiansPerDegree": 0.01745329238474369,
+  "halfRadiansPerDegree": 0.00872664712369442,
+  "normalizationThreshold": 9.999999439624929e-11,
+  "coneBasisThreshold": 0.0010000000474974513,
+  "velocityJitterScale": 0.25
+}

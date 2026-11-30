@@ -1,0 +1,1 @@
+export const SHOP_DATA_BUILD = { path: '/assets/native/shop/data/90a74f773d39ef56def8c66ec8b06daaa924ddb1af3ff0a6251be003bed7a745.json', sha256: '90a74f773d39ef56def8c66ec8b06daaa924ddb1af3ff0a6251be003bed7a745' } as const;

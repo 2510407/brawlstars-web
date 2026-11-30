@@ -1,0 +1,45 @@
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { chromium } from '@playwright/test';
+const CONFIG = { url: process.env.BRAWL_URL ?? 'http://127.0.0.1:5173', output: process.env.BRAWL_OUTPUT ?? 'test-results/profile', timeout: 60000 };
+const report = { status: 'running', checks: [], errors: [], failures: [], injectedFailures: [], nativeAndroidComparison: 'unrun' };
+const browser = await chromium.launch({ headless: true });
+await mkdir(CONFIG.output, { recursive: true });
+try {
+ const page = await browser.newPage({ viewport: {width:1440,height:900} }); page.setDefaultTimeout(CONFIG.timeout);
+ page.on('pageerror', e=>report.errors.push(e.message));
+ page.on('response', r=>{if(r.status()>=400 && !(r.url().endsWith('/profile/ui.json') && r.status()===500))report.failures.push(`${r.status()} ${r.url()}`)});
+ let fail=true, count=0, release;
+ const gate=new Promise(resolve=>release=resolve);
+ await page.route('**/assets/native/profile/ui.json',async route=>{count++;if(fail){fail=false;report.injectedFailures.push('profile/ui.json HTTP 500');await route.fulfill({status:500,body:'Injected failure'});}else{await gate;await route.continue();}});
+ const open=async()=>{await page.locator('.native-home [data-action=profile]').first().click();await page.waitForSelector('.native-profile');};
+ await page.goto(CONFIG.url);await page.waitForSelector('.native-home');assert.equal(count,0);
+ await page.locator('[data-action=profile]').first().click();await page.waitForSelector('.native-notice');assert.match(await page.locator('.native-notice').textContent(),/HTTP 500/);
+ await page.locator('.native-notice [data-action=close]').first().click();await page.locator('[data-action=profile]').first().click();await page.waitForSelector('.asset-loading');await page.locator('[data-action=cancel-load]').click();release();
+ await page.waitForResponse(r=>r.url().endsWith('/profile/ui.json')&&r.status()===200);await open();
+ assert.equal(await page.locator('.native-profile-emblem').count(),10);assert.equal(await page.locator('.native-profile foreignObject[data-profile-actor]>#game').count(),1);
+ assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/current/txt"]').textContent(),'0');
+ assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/highest"]').count(),0);
+ await page.screenshot({path:`${CONFIG.output}/default.png`});report.checks.push('Lazy module load, injected failure/retry, cancellation, native panels and ten source emblems');
+ await page.locator('[data-action=profile-expand]').click();assert.equal(await page.locator('.native-profile-emblem').count(),111);
+ await page.locator('.native-profile-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);await page.locator('[data-action=profile-expand]').click();assert.equal(await page.locator('.native-profile-emblem').count(),10);
+ await page.locator('.native-profile-scroll').evaluate(e=>e.scrollTop=e.scrollHeight);assert.ok(await page.locator('.native-profile-scroll').evaluate(e=>e.scrollTop>0));
+ await page.screenshot({path:`${CONFIG.output}/statistics.png`});report.checks.push('Expansion to all 111 brawlers, collapse and statistics scroll');
+ await page.locator('[data-action=profile-favorite]').click();await page.waitForSelector('.native-profile-favorites');await page.locator('[data-action=profile-favorite-select][data-value=colt]').click();await page.waitForSelector('.native-profile');
+ assert.deepEqual(await page.evaluate(()=>({favorite:window.__brawl.store.value.favorite,selected:window.__brawl.store.value.selected})),{favorite:'colt',selected:'shelly'});
+ await page.screenshot({path:`${CONFIG.output}/colt.png`});
+ await page.locator('[data-action=profile-name]').click();await page.locator('#player-name').fill('Abandoned');await page.keyboard.press('Escape');await page.waitForSelector('.native-profile');assert.equal(await page.evaluate(()=>window.__brawl.store.value.name),'Player');
+ await page.locator('[data-action=profile-name]').click();await page.locator('#player-name').fill('Ritmada');await page.locator('[data-action=profile-name-next]').click();await page.locator('#player-name').fill('Mismatch');await page.locator('[data-action=profile-name-next]').click();assert.match(await page.locator('.native-profile-name').textContent(),/match/i);
+ await page.locator('#player-name').fill('Ritmada');await page.locator('[data-action=profile-name-next]').click();await page.screenshot({path:`${CONFIG.output}/name-confirmation.png`});await page.locator('#player-name').fill('NO');await page.locator('[data-action=profile-name-next]').click();assert.equal(await page.evaluate(()=>window.__brawl.store.value.name),'Player');
+ await page.locator('#player-name').fill('CONFIRM');await page.keyboard.press('Enter');await page.waitForSelector('.native-profile');assert.equal(await page.locator('[data-native-path="popup_profile/button_name/label_txt"]').textContent(),'Ritmada');
+ await page.keyboard.press('Escape');assert.equal(await page.locator('body>#game').count(),1);assert.equal(await page.locator('dialog[open]').count(),0);
+ await page.reload();await page.waitForSelector('.native-home');await open();assert.equal(await page.evaluate(()=>window.__brawl.store.value.favorite),'colt');assert.equal(await page.locator('[data-native-path="popup_profile/button_name/label_txt"]').textContent(),'Ritmada');report.checks.push('Independent favorite selection, cancelled rename, mismatched repeat, explicit confirmation, persistence and canvas restoration');
+ await page.keyboard.press('Escape');
+ await page.evaluate(()=>{const s=window.__brawl.store;const base={victory:true,rank:1,kills:0,trophyChange:8,duration:90,mode:'GemGrab',team:0,ranked:true};s.complete(base,'shelly');s.complete({...base,mode:'Showdown'},'shelly');s.complete({...base,victory:false,trophyChange:-5,team:1},'shelly')});await open();
+ assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/current/txt"]').textContent(),'11');assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/highest/txt"]').textContent(),'16');assert.equal(await page.locator('[data-native-path="profile_stats/stats_wins/stat_2_container/txt2"]').textContent(),'1');assert.equal(await page.locator('[data-native-path="profile_stats/stats_wins/stat_3_container/txt2"]').textContent(),'1');report.checks.push('Induced wins/loss retain peak 16 above current 11 and separate mode victories; equal current/peak hides the native row');
+ for(const [width,height] of [[800,450],[390,844],[1440,900]]){await page.setViewportSize({width,height});await page.waitForTimeout(150);assert.equal(await page.locator('.native-profile foreignObject[data-profile-actor]>#game').count(),1);await page.screenshot({path:`${CONFIG.output}/${width}x${height}.png`});}
+ await page.keyboard.press('Escape');
+ await page.evaluate(()=>{const s=window.__brawl.store;const p=s.value;delete p.statistics;p.played=50;p.wins=20;p.history=[];p.trophies={shelly:123};s.save()});await page.reload();await page.waitForSelector('.native-home');await open();
+ assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/current/txt"]').textContent(),'123');assert.equal(await page.locator('[data-native-path="profile_stats/stats_trophies/highest/txt"]').textContent(),'\u2014');assert.equal(await page.locator('[data-native-path="profile_stats/stats_wins/stat_2_container/txt2"]').textContent(),'\u2014');report.checks.push('Landscape/portrait resize and incomplete legacy history never fabricates peak or mode wins');
+ assert.deepEqual(report.errors,[]);assert.deepEqual(report.failures,[]);report.status='passed';
+} catch(error){report.status='failed';report.error=String(error);throw error;}finally{await writeFile(`${CONFIG.output}/report.json`,JSON.stringify(report,null,2));await browser.close();console.log(JSON.stringify(report));}

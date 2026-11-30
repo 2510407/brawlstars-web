@@ -1,0 +1,7499 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "nativeSha256": "ec549efe54b89a06c11a11e48f89bae109c954aa4871aad8611d5a850102ca74",
+  "milliseconds": 0.0010000000474974513,
+  "angleStep": 0.0006283000111579895,
+  "angleBuckets": 10000,
+  "radiusFactor": 0.5,
+  "displayTileY": 36.0,
+  "cameraScale": 6.25,
+  "random": {
+    "words": 624,
+    "offset": 397,
+    "multiplier": 1812433253,
+    "twist": 2567483615,
+    "mask7": 2636928640,
+    "mask15": 4022730752
+  },
+  "effects": {
+    "alli_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "alli_def_atk1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "alli_def_ulti_invisible": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "alli_def_ulti_invisible_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_ulti_hit": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "amber_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "amber_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk_hit": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "angelo_def_atk_hit_red": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "angelo_def_atk_hitenv": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "angelo_def_atk_hitenv_red": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "angelo_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk_red": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "angelo_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_ulti_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_ulti_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "arcade_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "artillery_dude_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "asd_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "asd_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_sfx": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail_lv2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail_lv2_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail_lv3": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail_lv3_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ash_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barkeep_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barkeep_attack_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barley_def_atk": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "barley_def_atk_red": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "barley_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barley_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barley_def_ulti": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "barley_def_ulti_red": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "barley_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barley_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "barrel_bot_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bats": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk2_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk2_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk2_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk2_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bea_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bear_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk": [
+      250,
+      50,
+      0,
+      0
+    ],
+    "belle_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_red": [
+      250,
+      50,
+      0,
+      0
+    ],
+    "belle_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti": [
+      250,
+      50,
+      0,
+      0
+    ],
+    "belle_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_red": [
+      250,
+      50,
+      0,
+      0
+    ],
+    "belle_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "belle_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_ground_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_ground_end_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "berry_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_atk": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "bibi_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_hiteffect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_hiteffect_char": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_hiteffect_char_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_hiteffect_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bibi_swing": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "blackhole_hit_envy": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "blackhole_no_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "blackhole_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "blackhole_ulti_damage": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "blackhole_ulti_suck": [
+      200,
+      100,
+      0,
+      0
+    ],
+    "blackhole_ulti_suck_enemy": [
+      200,
+      100,
+      0,
+      0
+    ],
+    "blob_fx": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bo_def_explosion_blue": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "bo_def_ulti1_explosion": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bo_def_ulti1_explosion_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bo_def_ulti_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bo_def_ulti_attack_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bolt_def_atk": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "bolt_def_atk_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "bolt_def_ulti": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "bolt_def_ulti_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "bonnie_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_atk_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bonnie_def_ulti_explosion": [
+      300,
+      100,
+      0,
+      0
+    ],
+    "bonnie_def_ulti_explosion_red": [
+      300,
+      100,
+      0,
+      0
+    ],
+    "bonnie_def_ulti_return": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bow_dude_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "brock_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_explosion_blue": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "brock_def_explosion_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "brock_def_starpower": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_starpower_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "brock_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "brock_def_ultiexp_blue": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "brock_def_ultiexp_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "bronson_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_atk_swoosh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_atk_swoosh_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_smoke": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_smoke_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bronson_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buff_shield": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buff_speedup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bull_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "bull_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "bull_dude_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_starpower_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buster_def_starpower_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atkenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atkenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzz_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzzlight_def_atk_muzzle": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "buzzlight_def_atk_muzzle_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk": [
+      200,
+      0,
+      1,
+      0
+    ],
+    "byron_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk_red": [
+      200,
+      0,
+      1,
+      0
+    ],
+    "byron_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "byron_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cactus_003_attack_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cactus_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cactus_attack_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "carl_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "carl_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "carl_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_hit_env": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_hit_env_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_prj_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_prj_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_ulti_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_ulti_prj_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "charlie_ulti_prj_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_hit_sp": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_hit_red_sp": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_reached_sp": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_reached_red_sp": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_ulti_explode": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_ulti_explode_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_ulti_explode_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chester_def_ulti_explode_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "chuck_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "clancy_def_ulti_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colette_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_003_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_003_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "colt_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_def_ulti": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "colt_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "colt_def_ulti_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_trail_fire": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_trail_fire_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_trail_heal": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_atk_trail_heal_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cooker_def_ulti": [
+      450,
+      150,
+      3,
+      0
+    ],
+    "cooker_def_ulti_red": [
+      450,
+      150,
+      3,
+      0
+    ],
+    "cordelius_003_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_ulti_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cordelius_ulti_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_atk": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "cosmo_def_atk_red": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "cosmo_def_ulti": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_red": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "cosmo_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crossbomber_def_explosion": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "crossbomber_def_explosion_ulti": [
+      0,
+      0,
+      3,
+      0
+    ],
+    "crow_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "crow_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "damian_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "damian_def_atk1_hit": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "damian_def_atk1_hit_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "damian_def_atk1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "darryl_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "death_bull_dude": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_atk_area": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "doug_def_atk_area_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "doug_def_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "doug_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_ulti_use": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "draco_def_ulti_use_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "driller_def_attack": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "driller_def_attack_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "driller_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "driller_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "driller_def_ulti_use": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "driller_def_ulti_use_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "dummy_effect": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "edgar_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_end_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_end_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "electricity_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_ulti_use": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "emz_def_ulti_use_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "explosion_generic_big": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "explosion_generic_big_red": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "explosion_tnt_dude": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "explosion_tnt_dude_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "explosion_tnt_dude_ulti": [
+      450,
+      150,
+      3,
+      0
+    ],
+    "explosion_tnt_dude_ulti_red": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "fang_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fang_def_atk_hit": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "fang_def_atk_hit_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "fang_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_sub_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_area_loop": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_area_loop_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_explode": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_explode_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "finx_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fire_spark_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "fire_spark_trail_huge": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_char_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_char_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_reach_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_reach_blue2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_reach_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hit_reach_red2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hitenv_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "flea_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_pre_sfx": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frank_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frogs_def_atk_explosion": [
+      50,
+      50,
+      0,
+      0
+    ],
+    "frogs_def_atk_explosion_red": [
+      50,
+      50,
+      0,
+      0
+    ],
+    "frogs_def_atk_muzzle": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frogs_def_atk_muzzle_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frogs_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "frogs_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gadget_primo_meteor": [
+      400,
+      200,
+      0,
+      0
+    ],
+    "gadget_primo_meteor_red": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "gale_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gale_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_brawler_death": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_brawler_death_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_hit_brawler": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gen_trail_dust": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk1_reachaed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk1_reachaed_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk1hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk1hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gene_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_atk_spin_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_atk_spin_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_atk_spin_impact": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_atk_spin_impact_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_ulti_teleport_up": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gigi_def_ulti_teleport_up_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_beam_base": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_beam_base_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "glowbert_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gray_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_atk": [
+      100,
+      30,
+      0,
+      0
+    ],
+    "griff_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "griff_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk2_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk2_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk2_trail": [
+      50,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk2_trail_red": [
+      50,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk_spawn": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atk_spawn_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atkenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_atkenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti2_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti2_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti2_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti2_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grom_def_ulti_spawn": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "grom_def_ulti_spawn_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "gus_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_swing": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_swing_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "gus_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "hammer_dude_start_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "jaeyong_def_atk2_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_atk2_red": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "jaeyong_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jaeyong_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_root": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "janet_def_ulti_exlosion": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "janet_def_ulti_exlosion_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "jessie_002_turret_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jessie_002_turret_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "jessie_def_turret_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_exp": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_exp_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_loop": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_loop_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kaze_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kit_def_atk_left": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kit_def_atk_left_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kit_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "kit_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_catch": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_catch_other": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_glow": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_glow_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_goal": [
+      450,
+      450,
+      3,
+      3
+    ],
+    "gen_explosion": [
+      200,
+      200,
+      0,
+      0
+    ],
+    "gen_small_explosion": [
+      200,
+      150,
+      0,
+      0
+    ],
+    "laser_ball_throw": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "laser_ball_throw_ulti": [
+      350,
+      0,
+      0,
+      0
+    ],
+    "leon_def_atk_reachaed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "leon_def_atk_reachaed_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lily_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_atk_use": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lolla_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_area": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_area_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lou_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "luchador_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "luchador_attack_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_01": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_01_red": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_02": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_02_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_03": [
+      200,
+      200,
+      0,
+      0
+    ],
+    "lumi_def_ulti_explosion_03_red": [
+      200,
+      200,
+      0,
+      0
+    ],
+    "lumi_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "maisie_def_ulti_ground": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "maisie_def_ulti_ground_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "maisie_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_red": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti_trail": [
+      300,
+      0,
+      0,
+      0
+    ],
+    "mandy_def_ulti_trail_red": [
+      300,
+      0,
+      0,
+      0
+    ],
+    "mariachi_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mariachi_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_reachaed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_reachaed_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_def_ulti_active": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "max_def_ulti_active_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "mecha_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_reachaed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_reachaed_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_ulti1_spawn": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mecha_def_ulti1_spawn_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mechanic_attack": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "mechanic_attack_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "mechanic_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_area_active": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_area_active_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_area_loop": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_area_loop_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "meeple_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "melodie_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_atk_jump": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_ulti_casting": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_ulti_casting_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_ulti_landing": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mico_def_ulti_explo": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "mico_def_ulti_explo_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "mico_def_ulti_landing_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk2_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_atk2_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_ulti": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "mina_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_ulti_red": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "mina_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mina_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "minigun_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk1_explosion": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk1_explosion_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk_small": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk_small_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_chain_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_chain_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_start_dig": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_start_dig_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "moe_def_atk2_explosion_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mortis_002_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mortis_002_ulti_direct": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mortis_002_ulti_direct_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mortis_002_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mortis_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk1_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk1_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "mrp_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti2_land_explo": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "najia_def_ulti2_land_explo_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti_cancel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti_cancel_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nani_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ninja_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ninja_go_invisible": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ninja_go_invisible_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_end_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_end_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_hit_blue": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_ulti_spawn": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_ulti_spawn_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nita_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "no_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nori_def_atk_slash": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "nori_def_atk_slash_red": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "nuts_bolts_metal_explosion": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "nuts_bolts_metal_small": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_hit_enviro": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_hit_enviro_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ollie_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hit_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hit_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_hugger_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_hugger_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "otto_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pam_def_atk": [
+      50,
+      20,
+      0,
+      0
+    ],
+    "pam_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pam_def_atk_reachaed": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pam_def_atk_reachaed_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pam_def_atk_red": [
+      50,
+      20,
+      0,
+      0
+    ],
+    "pam_def_ult_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pam_def_ult_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk1_hit_env": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk1_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "penny_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti_area": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti_area_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti_area_warning": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti_area_warning_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "pierce_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "piper_def_atk": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "piper_def_atk_hit": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "piper_def_atk_hit_red": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "piper_def_atk_hitenv": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "piper_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "piper_def_atk_red": [
+      250,
+      0,
+      0,
+      0
+    ],
+    "piper_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "piper_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "piper_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "plasma_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "plasma_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_direct": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_direct_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_end_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_root": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_root_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_hit_char": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_hit_char_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_hit_env": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_hit_env_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_ulti_root": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_ulti_root_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "poco_def_ultiend": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerup_fx": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_003_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_003_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_014_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_014_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "primo_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "rey_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_red": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "rey_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rey_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "rico_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_ulti": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "rico_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rico_ulti_trail_twinkles": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_atk_swoosh": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_atk_swoosh_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rosa_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "rt_def_ulti": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "rt_def_ulti_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "ruby_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_hit": [
+      50,
+      50,
+      0,
+      0
+    ],
+    "ruby_def_atk_hit_red": [
+      50,
+      50,
+      0,
+      0
+    ],
+    "ruby_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_reached_01": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_reached_01_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_reached_02": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_reached_02_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_hit": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_hit_red": [
+      100,
+      100,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti2_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_area": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_area_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruby_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atk_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atkenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atkenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_ulti_beacon": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_ulti_beacon_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ruffs_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "samurai_def_atk1": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "samurai_def_atk1_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "samurai_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "samurai_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "samurai_hide_start": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "samurai_hide_start_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "sandy_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_explode": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_explode_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_loop": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_loop_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sandy_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selena_def_earth_atk": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "selena_def_earth_atk_red": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "selena_def_earth_atk_sound": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selena_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selena_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "selena_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shade_def_atk": [
+      120,
+      40,
+      0,
+      0
+    ],
+    "shade_def_atk_red": [
+      120,
+      40,
+      0,
+      0
+    ],
+    "shade_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shade_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shaman_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shelly_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "shelly_def_ulti": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "shelly_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shelly_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "shelly_def_ulti_red": [
+      450,
+      150,
+      0,
+      0
+    ],
+    "sirius_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_prj1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_prj1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_prj2_explode": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "sirius_def_atk_prj2_explode_red": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "sirius_def_atk_prj2_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_prj2_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sirius_def_ulti_arrow_indicator": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sniper_hit": [
+      100,
+      50,
+      0,
+      0
+    ],
+    "sniper_trail_special": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sparkle_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spawn_plasmoid": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spawnturret": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spawnturret_enemy": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spike_def_atk1_explosion": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "spike_def_atk1_explosion_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "spike_def_atk2_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spike_def_atk2_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spike_def_ulti_explosion": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "spike_def_ulti_explosion_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "sprout_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_ulti_explosion": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_ulti_explosion_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sprout_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stella_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_explode": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "sticky_def_atk_explode_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "sticky_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti2_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti2_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "sticky_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkend": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkend_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkhit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_atkhit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "stu_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_end": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_end_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_atk1_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "surge_def_ulti_use": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tara_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tara_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tara_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_hit": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "tenant_def_ulti_hit_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "tenant_def_ulti_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tenant_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tick_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tick_def_atk1_explode": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "tick_def_atk1_explode_red": [
+      200,
+      50,
+      0,
+      0
+    ],
+    "tick_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tick_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tick_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tnt_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "tnt_attack_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trickshot_hit_env": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trunk_atk_sfx": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trunk_def_atk_area": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "trunk_def_atk_area_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "trunk_def_atk_domain": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "trunk_def_atk_domain_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "trunk_def_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "trunk_def_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "twin_def_atk": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "darryl_006_atk_red": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "twin_def_atk_explode": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "twin_def_atk_explode2": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "twin_def_atk_explode2_red": [
+      150,
+      150,
+      0,
+      0
+    ],
+    "twin_def_atk_explode_red": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "twin_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "twin_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "twin_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "twin_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "undertaker_attack": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "undertaker_attack_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "vince_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_hitenv": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_hitenv_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_red": [
+      150,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_ulti": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_ulti_red": [
+      100,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "wendy_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "whirlwind_attack": [
+      200,
+      0,
+      0,
+      0
+    ],
+    "willow_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_atk_area": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "willow_def_atk_area_red": [
+      150,
+      50,
+      0,
+      0
+    ],
+    "willow_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_atk_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_atk_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_ulti": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "willow_def_ulti_reached": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_ulti_reached_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_ulti_red": [
+      250,
+      150,
+      0,
+      0
+    ],
+    "willow_def_ulti_trail": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "willow_def_ulti_trail_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_atk": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_atk_explode": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "ziggy_def_atk_explode_red": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "ziggy_def_atk_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_atk_warning": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_atk_warning_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_oc_ulti": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_oc_ulti_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_ulti_hit": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_ulti_hit_red": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ziggy_def_ulti_storm": [
+      200,
+      50,
+      1,
+      0
+    ],
+    "ziggy_def_ulti_storm_red": [
+      200,
+      50,
+      1,
+      0
+    ]
+  }
+}

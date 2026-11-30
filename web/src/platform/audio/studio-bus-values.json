@@ -1,0 +1,150 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "banks": {
+    "fmodstudio/mobile/master.bank": {
+      "sha256": "2f476718628bfcc8f48d89953fbd3633af480a6d01f7fdb8e941576533787911",
+      "bytes": 9754
+    },
+    "fmodstudio/mobile/brawler_8bit.bank": {
+      "sha256": "a2e3588672116e89b1da8a27e3386940e91a435ac4d3df11c75cfc3b2f3acc38",
+      "bytes": 662400
+    },
+    "fmodstudio/mobile/gameplay_common.bank": {
+      "sha256": "89237d605f41f94e3b92227b0dd0b4501cb6b4792f81ed1466d8261de49866e6",
+      "bytes": 3820640
+    }
+  },
+  "sfx": {
+    "guid": "15e8300b-a278-457b-bd26-09a8f2ba6326",
+    "flags": 1,
+    "kind": 0,
+    "minimum": 0.0,
+    "maximum": 1.0,
+    "default": 1.0,
+    "velocity": 0.0,
+    "seek": 0.0,
+    "seekDown": 0.0
+  },
+  "ownerBus": "684fdf11-c302-4f09-a9e9-f0dccfdb2dd7",
+  "layoutGuid": "c5a788bf-04d2-0a51-14dc-d21619e0d869",
+  "controllerGuid": "f16e101b-a1f2-462d-964b-d92ce544cace",
+  "curveGuid": "f16e101b-a1f2-462d-964b-d92ce544cace",
+  "curve": [
+    [
+      0.0,
+      -42.0,
+      0.03140299767255783,
+      0
+    ],
+    [
+      0.05000000074505806,
+      -11.0,
+      0.0,
+      0
+    ],
+    [
+      1.0,
+      0.0,
+      0.0,
+      0
+    ]
+  ],
+  "mappingGuid": "d65ba128-a6f5-41d9-b6a1-a7c402f329ac",
+  "mapping": [
+    [
+      -42.0,
+      -80.0
+    ],
+    [
+      -39.0,
+      -60.0
+    ],
+    [
+      -36.0,
+      -50.0
+    ],
+    [
+      -32.0,
+      -40.0
+    ],
+    [
+      -27.0,
+      -30.0
+    ],
+    [
+      -20.0,
+      -20.0
+    ],
+    [
+      -10.0,
+      -10.0
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      10.0,
+      10.0
+    ]
+  ],
+  "routes": {
+    "54220d49-5a0a-4906-9684-fabcd9a0a191": {
+      "inputBus": "2cf8da55-579a-4ebc-b714-00cfc1decca3",
+      "masterTrack": "a41ac3fd-149d-4263-9029-d30b4a437b9a",
+      "chain": [
+        "2cf8da55-579a-4ebc-b714-00cfc1decca3",
+        "4b70159b-4946-47c7-939a-df2eac1da2b4",
+        "684fdf11-c302-4f09-a9e9-f0dccfdb2dd7",
+        "ffa9bcae-7e09-4476-8816-0fb05a57d799",
+        "c7a2f2ca-c550-4a57-820d-a05c7ad4f7a8"
+      ],
+      "postDspType": 27,
+      "postDspScope": "Captured source parameters;Core panner matrix remains unresolved. No world position is sent by the inspected Sound FX start branch."
+    },
+    "e9292b5c-aae8-49f6-8ec5-d624d28efa5d": {
+      "inputBus": "1af4a4f3-f6ec-4d99-9509-97168e5a8ff7",
+      "masterTrack": "c208789f-25d0-4a19-b855-3bea45af7ca4",
+      "chain": [
+        "1af4a4f3-f6ec-4d99-9509-97168e5a8ff7",
+        "4b70159b-4946-47c7-939a-df2eac1da2b4",
+        "684fdf11-c302-4f09-a9e9-f0dccfdb2dd7",
+        "ffa9bcae-7e09-4476-8816-0fb05a57d799",
+        "c7a2f2ca-c550-4a57-820d-a05c7ad4f7a8"
+      ],
+      "postDspType": 27,
+      "postDspScope": "Captured source parameters;Core panner matrix remains unresolved. No world position is sent by the inspected Sound FX start branch."
+    },
+    "3eafbb5d-1005-4595-a6b7-94fc56b21bda": {
+      "inputBus": "1a2e9d97-aae7-4c32-99ba-0441dab9389d",
+      "masterTrack": "de049614-7359-40c5-9897-1b7700558627",
+      "chain": [
+        "1a2e9d97-aae7-4c32-99ba-0441dab9389d",
+        "96d96bdf-e0ba-4b15-80e3-452677f1b842",
+        "684fdf11-c302-4f09-a9e9-f0dccfdb2dd7",
+        "ffa9bcae-7e09-4476-8816-0fb05a57d799",
+        "c7a2f2ca-c550-4a57-820d-a05c7ad4f7a8"
+      ],
+      "postDspType": 27,
+      "postDspScope": "Captured source parameters;Core panner matrix remains unresolved. No world position is sent by the inspected Sound FX start branch."
+    }
+  },
+  "native": {
+    "curveEvaluate": "0xe6a5c",
+    "pointPrepare": "0xadd64",
+    "shapePrepare": "0xe6d94",
+    "shapeEvaluate": "0xe6b88",
+    "mappingEvaluate": "0xe7b98",
+    "dbGain": "0x4eb54"
+  },
+  "arithmetic": {
+    "shapeScaleBits": 1088321639,
+    "shapeScale": 6.952197551727295,
+    "shapeThreshold": 0.005779999773949385,
+    "dbScale": 0.05000000074505806,
+    "silentDb": -80
+  }
+}

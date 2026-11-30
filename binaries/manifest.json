@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "apkSha256": "6979200a35cb1aafd34037553b5ea80cbb3648de8641c9f45f5bd2778be2ca88",
+  "bytes": 1996153458,
+  "assetBuild": "70.647.1",
+  "architecture": "arm64-v8a",
+  "library": "lib/arm64-v8a/libg.so",
+  "extraction": "npm run native:setup",
+  "runtimeRequired": false,
+  "repository": "sonREvenge/brawlstars-web",
+  "analysisManifest": "web/assets/native.json"
+}

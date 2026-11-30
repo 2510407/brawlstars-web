@@ -1,0 +1,369 @@
+{
+  "build": {
+    "sha": "da3625411bc9a15c661ab761f5e716cc4c8f9ff2",
+    "version": "70.647.1"
+  },
+  "banks": {
+    "fmodstudio/mobile/master.bank": {
+      "sha256": "2f476718628bfcc8f48d89953fbd3633af480a6d01f7fdb8e941576533787911",
+      "bytes": 9754
+    },
+    "fmodstudio/mobile/brawler_8bit.bank": {
+      "sha256": "a2e3588672116e89b1da8a27e3386940e91a435ac4d3df11c75cfc3b2f3acc38",
+      "bytes": 662400
+    },
+    "fmodstudio/mobile/gameplay_common.bank": {
+      "sha256": "89237d605f41f94e3b92227b0dd0b4501cb6b4792f81ed1466d8261de49866e6",
+      "bytes": 3820640
+    }
+  },
+  "events": {
+    "54220d49-5a0a-4906-9684-fabcd9a0a191": {
+      "bank": "fmodstudio/mobile/brawler_8bit.bank",
+      "channels": 2,
+      "inputSpeakerMode": 3,
+      "outputSpeakerMode": 3,
+      "parameters": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          360.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          60.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          4095
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          20.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          230.0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "parameterSha256": "5d6360962db19065ec88e0d746901f336d1d2898b14ba96029daffd4831fcf59",
+      "attributeProfile": "source-default-origin; inspected Sound FX start supplies no world position",
+      "matrix": [
+        [
+          0.949720025062561,
+          0.31310033798217773
+        ],
+        [
+          0.3131004571914673,
+          0.949720025062561
+        ]
+      ]
+    },
+    "e9292b5c-aae8-49f6-8ec5-d624d28efa5d": {
+      "bank": "fmodstudio/mobile/brawler_8bit.bank",
+      "channels": 1,
+      "inputSpeakerMode": 2,
+      "outputSpeakerMode": 3,
+      "parameters": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          360.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          60.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          4095
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          20.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          230.0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "parameterSha256": "5d6360962db19065ec88e0d746901f336d1d2898b14ba96029daffd4831fcf59",
+      "attributeProfile": "source-default-origin; inspected Sound FX start supplies no world position",
+      "matrix": [
+        [
+          0.7071067690849304
+        ],
+        [
+          0.7071067690849304
+        ]
+      ]
+    },
+    "3eafbb5d-1005-4595-a6b7-94fc56b21bda": {
+      "bank": "fmodstudio/mobile/gameplay_common.bank",
+      "channels": 1,
+      "inputSpeakerMode": 2,
+      "outputSpeakerMode": 3,
+      "parameters": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          360.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          60.0
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          1,
+          4095
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          20.0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          0,
+          230.0
+        ],
+        [
+          0,
+          1.0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "parameterSha256": "5d6360962db19065ec88e0d746901f336d1d2898b14ba96029daffd4831fcf59",
+      "attributeProfile": "source-default-origin; inspected Sound FX start supplies no world position",
+      "matrix": [
+        [
+          0.7071067690849304
+        ],
+        [
+          0.7071067690849304
+        ]
+      ]
+    }
+  },
+  "scope": "Original default-attribute Pan matrix profile. Native full mixer/startup interpolation/resampler and wider listener/attribute updates remain open.",
+  "nativeCoreSha256": "299d2a6b03ec865cd9234f4f7484fb7e74928d0180dc6c4b455a8d2b5b54dd45",
+  "outputChannels": 2
+}

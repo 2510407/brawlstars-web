@@ -1,0 +1,14 @@
+{
+  "name": "brawlstars-web-workspace",
+  "private": true,
+  "scripts": {
+    "start": "node web/start.mjs",
+    "test": "npm --prefix web test",
+    "build": "npm --prefix web run build",
+    "native:setup": "node web/tools/native-source.mjs",
+    "assets:verify": "node web/tools/assets.mjs verify runtime"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
