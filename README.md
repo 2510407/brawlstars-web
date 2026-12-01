@@ -27,6 +27,10 @@ npm start # installs dependencies, downloads client assets and starts localhost
 
 Open [localhost:5173](http://localhost:5173). The first asset download is about 2.10 GB. Allow 8 GB of free disk space. Later starts reuse installed files.
 
+## Cloudflare deployment
+
+To host the browser game on Cloudflare Pages with runtime assets in R2, see [CLOUDFLARE.md](CLOUDFLARE.md).
+
 ## Assets
 
 [Assets for v1.0](https://github.com/sonREvenge/brawlstars-web/releases/tag/v1.0) are installed by `npm start`. Test files are installed by `npm test`.
