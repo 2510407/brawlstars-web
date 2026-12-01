@@ -10,6 +10,43 @@ A new full set of changed assets or retained older releases can exceed 10 GB.
 If the monthly transfer quota runs out, Firebase disables the site until the
 next cycle unless you upgrade. **Keep the Firebase project on Spark.**
 
+## No local commands: deploy using GitHub Actions
+
+This is the recommended route if you cannot use PowerShell, npm, or a tunnel.
+GitHub's runner downloads the assets, builds the game, and uploads it to
+Firebase. Your computer only needs a web browser.
+
+1. At https://console.firebase.google.com/ create a Firebase project and keep
+   its pricing plan on **Spark (no-cost)**. Open **Build > Hosting > Get started**
+   to create the default Hosting site. Copy the **Project ID** from project
+   settings. Do not choose Blaze.
+2. In https://console.cloud.google.com/iam-admin/serviceaccounts select the
+   same project. Create a dedicated service account named, for example,
+   `github-hosting-deploy`. Assign **Firebase Hosting Admin** and **API Keys
+   Viewer**. Firebase's action documentation also lists **Firebase
+   Authentication Admin** for preview URLs and **Cloud Run Viewer** for
+   projects using Cloud Run rewrites; this workflow uses neither feature.
+3. Open that service account, choose **Keys > Add key > Create new key > JSON**.
+   Download the JSON key. Keep it private and never paste it into a public
+   GitHub file or chat.
+4. In your GitHub repository, open **Settings > Secrets and variables >
+   Actions > New repository secret**. Create:
+   - `FIREBASE_PROJECT_ID`: the Project ID from step 1.
+   - `FIREBASE_SERVICE_ACCOUNT`: the complete contents of the downloaded
+     JSON key, including its braces.
+5. Open **Actions > Deploy game to Firebase Hosting > Run workflow** on
+   `main`. If GitHub asks you to enable Actions for the fork, enable them.
+   The first job may take a long time because it downloads and uploads about
+   5.5 GB and 37,107 files. Monitor the job log. If it fails, do not enable
+   billing; read the error first.
+6. Open `https://YOUR_PROJECT_ID.web.app/assets/game-data.json` to verify
+   assets, then open `https://YOUR_PROJECT_ID.web.app/` to test the game.
+
+The workflow uses a temporary GitHub runner with a documented 14 GB disk.
+It moves assets into the deploy directory without making a second 5.5 GB
+copy. Disk usage and upload time still depend on runner conditions. The first
+remote deployment has not yet been tested end to end.
+
 ## Windows PowerShell
 
 1. Install Git, Node.js 24 or later and Python is not required for this route.
