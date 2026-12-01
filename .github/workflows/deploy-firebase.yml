@@ -1,0 +1,49 @@
+name: Deploy game to Firebase Hosting
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-game-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check Firebase configuration
+        env:
+          FIREBASE_PROJECT_ID: ${{ secrets.FIREBASE_PROJECT_ID }}
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_PROJECT_ID" ] || [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::error::Set FIREBASE_PROJECT_ID and FIREBASE_SERVICE_ACCOUNT in repository secrets."
+            exit 1
+          fi
+      - name: Download verified game assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node web/tools/assets.mjs
+      - name: Install and build site
+        run: |
+          npm --prefix web ci --no-audit --no-fund
+          npm run build
+      - name: Move assets into deploy directory without duplicating 5.5 GB
+        run: |
+          mv web/public/assets web/dist/assets
+          test -f web/dist/assets/game-data.json
+          df -h .
+      - name: Deploy live site
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ secrets.FIREBASE_PROJECT_ID }}
+          channelId: live
