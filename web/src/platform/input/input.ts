@@ -56,8 +56,9 @@ export class InputController {
       if (!this.active) return;
       event.preventDefault();
       canvas.setPointerCapture(event.pointerId);
-      this.mouse = { x: event.clientX, y: event.clientY };
       if (event.pointerType === 'mouse') {
+        this.mouse = { x: event.clientX, y: event.clientY };
+        this.lastTouchAim = null;
         this.mousePointerId = event.pointerId;
         if (event.button === 0) this.mouseDown = this.mouseImpulse = true;
         if (event.button === 2) { this.rightDown = true; this.queuedSuper = true; }
@@ -162,12 +163,15 @@ export class InputController {
     }
     const held = (codes: readonly string[]) => codes.some(code => this.keys.has(code)) ? 1 : 0;
     let move = { x: held(BINDINGS.right) - held(BINDINGS.left), y: held(BINDINGS.down) - held(BINDINGS.up) };
-    let aim = (this.touchShot || this.queuedSuper) && this.lastTouchAim ? this.lastTouchAim : this.project(this.mouse.x, this.mouse.y);
+    // A cursor position alone is not aim intent. In particular, a movement
+    // touch must not make the actor look at the left-hand virtual stick.
+    let aim = (this.touchShot || this.queuedSuper) && !this.touchAuto ? this.lastTouchAim : null;
     if (this.moveTouch) move = { x: clamp(this.moveTouch.delta.x / this.moveTouch.radius, -1, 1), y: clamp(this.moveTouch.delta.y / this.moveTouch.radius, -1, 1) };
     if (this.aimTouch) {
-      this.mouse = { x: this.aimTouch.origin.x + this.aimTouch.delta.x, y: this.aimTouch.origin.y + this.aimTouch.delta.y };
-      const directed = this.touchAim(this.aimTouch);
-      if (directed) { aim = directed; this.lastTouchAim = aim; }
+      aim = this.touchAim(this.aimTouch);
+      if (aim) this.lastTouchAim = aim;
+    } else if (!aim && !this.touchAuto && (this.mouseDown || this.mouseImpulse || this.rightDown || this.queuedSuper || this.superAim)) {
+      aim = this.project(this.mouse.x, this.mouse.y);
     }
     const shot = this.mouseDown || this.mouseImpulse || this.touchShot;
     const auto = this.keys.has(BINDINGS.auto) || this.touchAuto || this.autoImpulse;

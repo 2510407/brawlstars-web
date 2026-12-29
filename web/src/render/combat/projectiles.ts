@@ -1,4 +1,5 @@
 import { Group, LinearFilter, Texture, TextureLoader, Vector3, type Camera } from 'three';
+import { projectedSpriteRotation } from '../core/screen-heading';
 import type { Bullet, GameData, Row } from '../../game/core/types';
 import type { Match } from '../../game/core/match';
 import { ModelLibrary } from '../actors/models';
@@ -166,8 +167,11 @@ export class ProjectileGraphics {
     const clip = display.library.graph.clips[display.timeline.root];
     const count = clip?.frames.length ?? 1;
     this.point.copy(instance.root.position).project(camera);
-    this.direction.copy(instance.root.position).add(new Vector3(bullet.vx, 0, bullet.vy)).project(camera).sub(this.point);
-    const angle = this.direction.lengthSq() > VIEW.epsilon ? Math.atan2(this.direction.y, this.direction.x) - Math.PI / 2 : 0;
+    this.direction.set(instance.root.position.x + bullet.vx, instance.root.position.y, instance.root.position.z + bullet.vy).project(camera).sub(this.point);
+    // Projection returns normalized device coordinates, not square pixels.
+    // Correct the X/Y ratio before using the vector as a billboard heading.
+    const projection = camera.projectionMatrix.elements;
+    const angle = projectedSpriteRotation(this.direction.x, this.direction.y, Math.abs(projection[5] / projection[0]));
     const transform = projectileClipTransform(rendering, angle * 180 / Math.PI, count);
     if (rendering === 'UseZFrames' && instance.previousPosition) {
       const dx = instance.root.position.x - instance.previousPosition.x, dy = instance.root.position.y - instance.previousPosition.y, dz = instance.root.position.z - instance.previousPosition.z;
