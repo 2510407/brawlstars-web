@@ -219,6 +219,7 @@ export class GameRenderer {
   private lastEvent = 0;
   private width = 1;
   private height = 1;
+  private resolutionScale = 1;
   private revision = -1;
   private match: Match | null = null;
   private readonly ownedResources: { dispose(): void }[] = [];
@@ -243,7 +244,7 @@ export class GameRenderer {
       const skin = slot.key === String(this.match?.player.id) ? this.skinActors.get(slot.id) : undefined;
       return skin ? skin.presentation('profile') : library.presentation(slot.id, 'profile');
     }, () => this.renderActorFaces());
-    this.renderer.setPixelRatio(Math.min(devicePixelRatio, VIEW.pixelRatio));
+    this.renderer.setPixelRatio(this.basePixelRatio());
     this.renderer.outputColorSpace = SRGBColorSpace;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = PCFShadowMap;
@@ -263,8 +264,25 @@ export class GameRenderer {
     this.trainingTargetLibrary = library;
   }
 
+  private basePixelRatio() {
+    return Math.min(window.devicePixelRatio || 1, window.matchMedia('(pointer: coarse)').matches ? 1.5 : VIEW.pixelRatio);
+  }
+
+  /** Resize only the GPU drawing buffer, not the CSS viewport or input coordinates. */
+  setResolutionScale(scale: number) {
+    if (!Number.isFinite(scale)) return;
+    this.resolutionScale = Math.max(0.7, Math.min(1, scale));
+    const ratio = this.basePixelRatio() * this.resolutionScale;
+    if (Math.abs(this.renderer.getPixelRatio() - ratio) < 0.001) return;
+    this.renderer.setPixelRatio(ratio);
+    this.framebufferRevision++;
+  }
+
+  get renderPixelRatio() { return this.renderer.getPixelRatio(); }
+
   private resize() {
     this.framebufferRevision++;
+    this.setResolutionScale(this.resolutionScale);
     this.width = this.canvas.clientWidth;
     this.height = this.canvas.clientHeight;
     this.renderer.setSize(this.width, this.height, false);

@@ -35,6 +35,7 @@ import { ensureCombatData, loadGameData } from './platform/data/game-data';
 import { withCannonSource } from './game/combat/cannon-source';
 import { preloadLobby } from './ui/shell/lobby-preload';
 import { ResourceCache } from './platform/data/resource-cache';
+import { FramePerformance } from './platform/performance/frame-performance';
 import type { PennyCannonLibrary } from './render/combat/penny-cannon';
 import { PennyCombatSources } from './render/combat/penny-combat-sources';
 
@@ -42,6 +43,17 @@ const CONFIG = { maxFrame: 0.1, maxSteps: 6, defaultMode: 'GemGrab' as Mode };
 const root = document.querySelector<HTMLElement>('#app')!;
 const canvas = document.querySelector<HTMLCanvasElement>('#game')!;
 const labels = document.querySelector<HTMLElement>('#labels')!;
+const framePerformance = new FramePerformance();
+const qualityParams = new URLSearchParams(window.location.search);
+const autoResolution = qualityParams.get('quality') !== 'fixed';
+let performanceContext = '';
+const hudProjection = new Vector3();
+const performanceOverlay = qualityParams.get('perf') === '1' ? document.createElement('output') : null;
+if (performanceOverlay) {
+  performanceOverlay.style.cssText = 'position:fixed;top:8px;left:8px;z-index:2147483647;pointer-events:none;padding:8px 10px;background:rgba(12,16,20,.88);color:#e9f5ee;font:12px/1.5 monospace;white-space:pre;max-width:calc(100vw - 16px);border-radius:5px;font-variant-numeric:tabular-nums;';
+  performanceOverlay.textContent = 'Measuring frame timing…';
+  document.body.append(performanceOverlay);
+}
 const store = new ProfileStore();
 const library = new ModelLibrary();
 const audio = new AudioSystem();
@@ -940,7 +952,7 @@ function handleAction(action: string, value: string) {
 function frame(now: number) {
   if (graphicsFailed) return;
   animation = requestAnimationFrame(frame);
-  if (document.hidden) { lastFrame = now; return; }
+  if (document.hidden) { lastFrame = now; framePerformance.resetWindow(); performanceContext = ''; return; }
   const elapsed=Math.max(0,(now-(lastFrame||now))/1000);
   const dt = Math.min(CONFIG.maxFrame, elapsed);
   lastFrame = now;
@@ -948,6 +960,22 @@ function frame(now: number) {
   nativeMotion.setPaused(screen === 'match');
   ui.updateShopBackground(now, screen === 'match', nativeMotion.diagnostics.reduced);
   const cover = ui.mainSceneCover;
+  const activeRender = !assetLoading && !paused && !cover && !ui.combatIntro && screen !== 'loading';
+  const timingContext = screen + (activeRender ? ':render' : ':ui');
+  if (timingContext !== performanceContext) {
+    framePerformance.resetWindow();
+    performanceContext = timingContext;
+  } else {
+    const stats = framePerformance.record(elapsed * 1000, autoResolution && activeRender);
+    if (stats) {
+      if (autoResolution && activeRender) renderer.setResolutionScale(stats.scale);
+      if (performanceOverlay) performanceOverlay.textContent = [
+        `FPS ${stats.fps.toFixed(1)}  |  P95 ${stats.p95Ms.toFixed(1)} ms`,
+        `Max ${stats.maxMs.toFixed(1)} ms  |  spikes ≥50 ms: ${stats.stalls}`,
+        `Render ${Math.round(stats.scale * 100)}%  |  DPR ${renderer.renderPixelRatio.toFixed(2)}${autoResolution ? '  AUTO' : '  FIXED'}`,
+      ].join('\n');
+    }
+  }
   nativeMotion.setVisibleScope(cover);
   const heroVisible = !!heroBackground && ui.heroBrawlerId === heroBackground.brawlerId;
   if (heroBackground) {
@@ -995,7 +1023,7 @@ function frame(now: number) {
   }
   if (match) {
     if (!frozenDrawing) ui.updateMatch(match, input.superAim, p => {
-      const projected = new Vector3(p.x, p.y, p.z).project(renderer!.camera);
+      const projected = hudProjection.set(p.x, p.y, p.z).project(renderer!.camera);
       return { x: (projected.x * 0.5 + 0.5) * innerWidth, y: (-projected.y * 0.5 + 0.5) * innerHeight };
     }, paused);
     if (match.result && screen === 'match') {
