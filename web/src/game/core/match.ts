@@ -1,5 +1,5 @@
 import { RULES } from './config';
-import { resolvePlayerFacing } from './player-facing';
+import { resolveAimPoint, resolvePlayerFacing } from './player-facing';
 import { attackEffectBinding } from '../combat/attack-effects';
 import { boltWeaponPlan, boltWeaponModifier } from '../combat/bolt-weapon';
 import { SUMMON_SOURCE, summonAttackPoint } from '../combat/summon-source';
@@ -234,12 +234,13 @@ export class Match {
     const length = Math.max(1, Math.hypot(input.move.x, input.move.y));
     const oldX = f.x, oldY = f.y;
     this.move(f, input.move.x / length * this.speed(f) * dt, input.move.y / length * this.speed(f) * dt);
-    // While a volley or its attack animation is playing, the stored shot
-    // direction owns the model. Otherwise explicit aim or actual movement wins.
+    // Movement never changes the independent aimed direction. Existing volleys
+    // keep their stored shot angle, but a fresh aim controls the visible body.
     const attackAngle = f.burst?.angle ?? (this.time - f.attackTime < 0.25 ? f.angle : undefined);
-    const aimDelta = input.aim ? { x: input.aim.x - f.x, y: input.aim.y - f.y } : null;
+    const aimedPoint = resolveAimPoint(f, input.aim, input.aimOffset);
+    const aimDelta = aimedPoint ? { x: aimedPoint.x - f.x, y: aimedPoint.y - f.y } : null;
     f.angle = resolvePlayerFacing(f.angle, { x: f.x - oldX, y: f.y - oldY }, aimDelta, attackAngle);
-    let aim = input.aim ?? { x: f.x + Math.cos(f.angle) * 7, y: f.y + Math.sin(f.angle) * 7 };
+    let aim = aimedPoint ?? { x: f.x + Math.cos(f.angle) * 7, y: f.y + Math.sin(f.angle) * 7 };
     if (input.auto) {
       const candidates: Vec[] = [...this.fighters.filter(o => o.team !== f.team && this.visible(f, o) && this.grid.lineClear(f, o)), ...this.trainingTargets.filter(o => o.hp > 0 && o.team !== f.team && this.grid.lineClear(f, o)), ...this.crates.filter(c => c.hp > 0)];
       aim = nearestPoint(f, candidates) ?? aim;

@@ -167,7 +167,10 @@ export class ProjectileGraphics {
     const clip = display.library.graph.clips[display.timeline.root];
     const count = clip?.frames.length ?? 1;
     this.point.copy(instance.root.position).project(camera);
-    this.direction.set(instance.root.position.x + bullet.vx, instance.root.position.y, instance.root.position.z + bullet.vy).project(camera).sub(this.point);
+    // Sample a short local tangent, not a full second of travel. A long
+    // perspective projection can cross the camera plane and flip the sprite.
+    const tangent = 0.1 / Math.max(VIEW.epsilon, Math.hypot(bullet.vx, bullet.vy));
+    this.direction.set(instance.root.position.x + bullet.vx * tangent, instance.root.position.y, instance.root.position.z + bullet.vy * tangent).project(camera).sub(this.point);
     // Projection returns normalized device coordinates, not square pixels.
     // Correct the X/Y ratio before using the vector as a billboard heading.
     const projection = camera.projectionMatrix.elements;

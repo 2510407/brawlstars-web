@@ -51,6 +51,7 @@ export interface GameData {
 export interface InputState {
   move: Vec;
   aim: Vec | null;
+  aimOffset?: Vec | null;
   shoot: boolean;
   super: boolean;
   auto: boolean;

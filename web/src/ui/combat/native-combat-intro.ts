@@ -7,6 +7,7 @@ import {loadPackage,type CombatHudData} from './native-combat-hud';
 import {COMBAT_INTRO,CombatIntroClock,nativeIntroCountdownFrame} from './combat-intro-controller';
 import type {IntroActorSurface} from '../../render/actors/combat-intro-actors';
 import {updateNativeScene} from '../core/native-scene-update';
+import {introNestedFrame} from './intro-timeline-frame';
 
 const ROOT='battle_intro';
 const PATH='/assets/native/combat_intro/';
@@ -106,6 +107,7 @@ export class CombatIntroView {
       if(start&&Math.abs(start.x-e.clientX)/scale<SOURCE.nameWindowPixels&&Math.abs(start.y-e.clientY)/scale<SOURCE.nameWindowPixels&&this.clock.snapshot.nameWindow){this.showBrawlerNames=!this.showBrawlerNames;this.key='';this.sound('ButtonClick2');this.update(0);}
     },{signal:this.abort.signal});
   }
+  private isProfilePath(path:string){return this.members.some(member=>path===member.card||path.startsWith(member.card+'/'));}
   private nested(time:number,state:NativeState){
     const native=this.library.native,visited=new Set<string>();
     const walk=(id:number,path:string,ancestors:Set<number>)=>{
@@ -116,7 +118,7 @@ export class CombatIntroView {
       let frame=state.frames?.get(path);
       if(frame===undefined){
         if(!this.born.has(path))this.born.set(path,time);
-        visited.add(path);frame=Math.floor(Math.max(0,time-this.born.get(path)!)*clip.fps+1e-7)%clip.frames.length;state.frames!.set(path,frame);
+        visited.add(path);frame=introNestedFrame(time-this.born.get(path)!,clip.fps,clip.frames.length,this.isProfilePath(path));state.frames!.set(path,frame);
       }
       const n=typeof frame==='string'?clip.labels[frame]:frame;
       if(n===undefined||!clip.frames[n])throw new Error(`Invalid introduction frame: ${path}`);
@@ -124,12 +126,15 @@ export class CombatIntroView {
       for(const [i] of clip.frames[n])walk(clip.children[i],`${path}/${clip.names[i]||`@${i}`}`,next);
     };
     walk(native.data.exports[ROOT],ROOT,new Set());
-    for(const path of this.born.keys())if(!visited.has(path))this.born.delete(path);
+    for(const path of this.born.keys())if(!visited.has(path)&&!this.isProfilePath(path))this.born.delete(path);
   }
   update(dt:number){
     const started=performance.now();
     if(this.ended)throw new Error('Introduction view is disposed');
     const sample=this.clock.advance(dt);for(const name of sample.sounds)this.sound(name);
+    // Keep the profile phase on a stable, opaque backdrop even if optional
+    // SVG layers disappear for a timeline frame.
+    this.host.dataset.cardPhase=String(sample.frame>=COMBAT_INTRO.labels.Brawler_intro&&sample.frame<COMBAT_INTRO.labels.brawl_sound);
     const {width,height}=viewport(),state:NativeState={...this.base,hidden:new Set(this.base.hidden),frames:new Map(this.base.frames),text:new Map(this.base.text),transforms:new Map(this.base.transforms)};
     const solo=this.match.mode==='Showdown';
     state.frames!.set(ROOT,sample.frame);state.frames!.set(`${ROOT}/layouts/${solo?'showdown':'team_versus_team'}`,sample.frame);state.frames!.set(`${ROOT}/game_mode`,sample.frame);

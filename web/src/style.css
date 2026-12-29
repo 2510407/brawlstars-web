@@ -138,6 +138,9 @@ body:has(#native-background)::before,body:has(#native-background)::after{content
 .native-hud-layer{position:absolute;inset:0;pointer-events:none}
 .native-match-hud[hidden],.native-hud-layer[hidden]{display:none}
 .native-battle-intro{position:absolute;inset:0;overflow:hidden;pointer-events:auto;touch-action:none}.native-battle-intro canvas{pointer-events:none}
+.native-battle-intro[data-card-phase="true"]{background:#172338}
+/* Suppress intense additive flashes only in the pre-match profile phase. */
+.native-battle-intro[data-card-phase="true"] g[style*="mix-blend-mode:plus-lighter"],.native-battle-intro[data-card-phase="true"] g[style*="mix-blend-mode:screen"]{mix-blend-mode:normal!important;opacity:.18!important}
 
 .native-recruit-stage,.native-recruit-header,.native-recruit-info,.native-recruit-info-art{position:absolute;inset:0}
 .native-recruit-stage>svg,.native-recruit-header>svg{position:absolute;inset:0}

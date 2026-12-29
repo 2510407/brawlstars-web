@@ -4,6 +4,7 @@ import { dailyQuestsUnlocked, modeUnlocked } from './platform/progression/progre
 import './style.css';
 import { Vector3 } from 'three';
 import { RULES } from './game/core/config';
+import { resolveAimPoint } from './game/core/player-facing';
 import { Match, createTrainingGroundMatch } from './game/core/match';
 import { requiredCombatSummons } from './render/combat/combat-preload';
 import type { Arena, GameData, Mode } from './game/core/types';
@@ -1018,7 +1019,7 @@ function frame(now: number) {
   }
   const frozenDrawing = paused && match && pausedDraw?.match === match && pausedDraw.revision === renderer.drawingBufferRevision;
   if (!frozenDrawing) {
-    renderer.render(paused ? 0 : dt, match, state.aim, input.aiming, input.superAim);
+    renderer.render(paused ? 0 : dt, match, match ? resolveAimPoint(match.player, state.aim, state.aimOffset) : state.aim, input.aiming, input.superAim);
     if (paused && match) pausedDraw = { match, revision: renderer.drawingBufferRevision };
   }
   if (match) {

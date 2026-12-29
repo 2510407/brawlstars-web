@@ -1,5 +1,6 @@
 import { BINDINGS } from '../../game/core/config';
-import { clamp } from '../../game/core/math';
+import { resolveAimPoint } from '../../game/core/player-facing';
+import { fullSpeedStick } from './stick-vector';
 import type { InputState, Vec } from '../../game/core/types';
 
 const TOUCH = { radius: 64, deadzone: 7, leftFraction: 0.45, aimRange: 12, aimReference: 8, compatibilityClickMs: 500 } as const;
@@ -28,6 +29,7 @@ export class InputController {
   private touchAuto = false;
   private autoImpulse = false;
   private lastTouchAim: Vec | null = null;
+  private lastTouchOffset: Vec | null = null;
   private suppressSuperClickUntil = 0;
   private repeatShoot = false;
   private repeatAuto = false;
@@ -58,7 +60,7 @@ export class InputController {
       canvas.setPointerCapture(event.pointerId);
       if (event.pointerType === 'mouse') {
         this.mouse = { x: event.clientX, y: event.clientY };
-        this.lastTouchAim = null;
+        this.lastTouchAim = this.lastTouchOffset = null;
         this.mousePointerId = event.pointerId;
         if (event.button === 0) this.mouseDown = this.mouseImpulse = true;
         if (event.button === 2) { this.rightDown = true; this.queuedSuper = true; }
@@ -103,7 +105,9 @@ export class InputController {
         touch.delta = { x: event.clientX - touch.origin.x, y: event.clientY - touch.origin.y };
         if (!cancelled) {
           const directed = Math.hypot(touch.delta.x, touch.delta.y) > TOUCH.deadzone;
-          this.lastTouchAim = directed ? this.touchAim(touch) : null;
+          this.lastTouchOffset = directed ? this.touchAimOffset(touch) : null;
+          const player = this.getPlayer();
+          this.lastTouchAim = player ? resolveAimPoint(player, null, this.lastTouchOffset) : null;
           const ultimate = touch.kind === 'super' || this.superAim;
           if (ultimate) { this.queuedSuper = this.canUseSuper(); this.superAim = false; }
           else this.touchShot = directed;
@@ -121,15 +125,15 @@ export class InputController {
   }
 
   private beginTouch(event: PointerEvent, kind: Touch['kind'], element: HTMLElement | null): Touch {
-    this.lastTouchAim = null;
+    if (kind !== 'move') this.lastTouchAim = this.lastTouchOffset = null;
     return { id: event.pointerId, origin: { x: event.clientX, y: event.clientY }, delta: { x: 0, y: 0 }, radius: displayRadius(element), kind };
   }
 
-  private touchAim(touch: Touch): Vec | null {
-    const player = this.getPlayer(), magnitude = Math.hypot(touch.delta.x, touch.delta.y);
-    if (!player || magnitude <= TOUCH.deadzone) return null;
+  private touchAimOffset(touch: Touch): Vec | null {
+    const magnitude = Math.hypot(touch.delta.x, touch.delta.y);
+    if (magnitude <= TOUCH.deadzone) return null;
     const range = Math.min(TOUCH.aimRange, magnitude / touch.radius * TOUCH.aimReference);
-    return { x: player.x + touch.delta.x / magnitude * range, y: player.y + touch.delta.y / magnitude * range };
+    return { x: touch.delta.x / magnitude * range, y: touch.delta.y / magnitude * range };
   }
 
   private updateSticks() {
@@ -165,18 +169,24 @@ export class InputController {
     let move = { x: held(BINDINGS.right) - held(BINDINGS.left), y: held(BINDINGS.down) - held(BINDINGS.up) };
     // A cursor position alone is not aim intent. In particular, a movement
     // touch must not make the actor look at the left-hand virtual stick.
-    let aim = (this.touchShot || this.queuedSuper) && !this.touchAuto ? this.lastTouchAim : null;
-    if (this.moveTouch) move = { x: clamp(this.moveTouch.delta.x / this.moveTouch.radius, -1, 1), y: clamp(this.moveTouch.delta.y / this.moveTouch.radius, -1, 1) };
+    const touchPending = (this.touchShot || this.queuedSuper) && !this.touchAuto;
+    let aim = touchPending ? this.lastTouchAim : null;
+    let aimOffset = touchPending ? this.lastTouchOffset : null;
+    if (this.moveTouch) move = fullSpeedStick(this.moveTouch.delta, this.moveTouch.radius, TOUCH.deadzone);
+    const player = this.getPlayer();
     if (this.aimTouch) {
-      aim = this.touchAim(this.aimTouch);
-      if (aim) this.lastTouchAim = aim;
+      aimOffset = this.touchAimOffset(this.aimTouch);
+      aim = player ? resolveAimPoint(player, null, aimOffset) : null;
+      if (aim) { this.lastTouchAim = aim; this.lastTouchOffset = aimOffset; }
+    } else if (aimOffset && player) {
+      aim = resolveAimPoint(player, aim, aimOffset);
     } else if (!aim && !this.touchAuto && (this.mouseDown || this.mouseImpulse || this.rightDown || this.queuedSuper || this.superAim)) {
       aim = this.project(this.mouse.x, this.mouse.y);
     }
     const shot = this.mouseDown || this.mouseImpulse || this.touchShot;
     const auto = this.keys.has(BINDINGS.auto) || this.touchAuto || this.autoImpulse;
     const ultimate = this.canUseSuper() && (this.queuedSuper || this.superAim && (shot || auto));
-    const result = { move, aim, shoot: !ultimate && shot, super: ultimate, auto };
+    const result = { move, aim, aimOffset, shoot: !ultimate && shot, super: ultimate, auto };
     this.repeatShoot = this.active && !ultimate && this.mouseDown;
     this.repeatAuto = this.active && this.keys.has(BINDINGS.auto);
     return this.active ? result : { move: { x: 0, y: 0 }, aim, shoot: false, super: false, auto: false };
@@ -189,6 +199,6 @@ export class InputController {
     state.super = false; state.shoot = this.repeatShoot; state.auto = this.repeatAuto;
   }
   armSuper() { this.superAim = this.active && this.canUseSuper() && !this.superAim; }
-  reset() { this.keys.clear(); this.mouseDown = this.rightDown = this.mouseImpulse = this.queuedSuper = this.touchShot = this.touchAuto = this.autoImpulse = this.repeatShoot = this.repeatAuto = false; this.mousePointerId = null; this.moveTouch = this.aimTouch = null; this.lastTouchAim = null; this.superAim = false; this.suppressSuperClickUntil = Math.min(this.suppressSuperClickUntil, performance.now() + TOUCH.compatibilityClickMs); this.updateSticks(); }
+  reset() { this.keys.clear(); this.mouseDown = this.rightDown = this.mouseImpulse = this.queuedSuper = this.touchShot = this.touchAuto = this.autoImpulse = this.repeatShoot = this.repeatAuto = false; this.mousePointerId = null; this.moveTouch = this.aimTouch = null; this.lastTouchAim = this.lastTouchOffset = null; this.superAim = false; this.suppressSuperClickUntil = Math.min(this.suppressSuperClickUntil, performance.now() + TOUCH.compatibilityClickMs); this.updateSticks(); }
   dispose() { this.abort.abort(); this.reset(); }
 }
