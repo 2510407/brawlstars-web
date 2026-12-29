@@ -29,6 +29,10 @@ try{
   });report.pending=cards;
   assert.equal(cards.time,0);assert.deepEqual(cards.positions,initial.positions);assert.equal(cards.canvases.length,6);assert.ok(cards.canvases.every(c=>c.pixels>0));
   await page.screenshot({path:`${CONFIG.output}/team-cards.png`});
+  // Check real DOM identity, not just the count of generated canvases.
+  await page.evaluate(()=>{window.__stableIntroCards=[...document.querySelectorAll('[data-intro-actor]')];window.__stableIntroRoster=document.querySelector('.intro-stable-roster');});
+  await page.waitForTimeout(250);
+  assert.equal(await page.evaluate(()=>window.__stableIntroRoster===document.querySelector('.intro-stable-roster')&&window.__stableIntroCards.every((canvas,i)=>canvas===document.querySelectorAll('[data-intro-actor]')[i])&&!document.querySelector('.native-battle-intro svg, .native-battle-intro foreignObject')),true);
   await page.keyboard.press('Escape');await page.waitForSelector('dialog[open]');
   const paused=await page.evaluate(()=>window.__brawl.ui.combatIntro.clock.snapshot);await page.waitForTimeout(200);
   assert.deepEqual(await page.evaluate(()=>window.__brawl.ui.combatIntro.clock.snapshot),paused);
@@ -37,8 +41,8 @@ try{
   await page.mouse.click(640,360);assert.equal(await page.locator('.native-battle-intro').getAttribute('data-names'),'brawler');
   await page.mouse.click(640,360);assert.equal(await page.locator('.native-battle-intro').getAttribute('data-names'),'player');
   await page.waitForFunction(()=>window.__brawl.ui.combatIntro?.clock.snapshot.frame>=487);
-  const brawl=await page.evaluate(()=>({frame:window.__brawl.ui.combatIntro.clock.snapshot.frame,english:!!document.querySelector('[data-native-path="battle_intro/brawl/eng"]'),chinese:!!document.querySelector('[data-native-path="battle_intro/brawl/cns"]')}));
-  assert.ok(brawl.english);assert.equal(brawl.chinese,false);await page.screenshot({path:`${CONFIG.output}/brawl.png`});
+  const brawl=await page.evaluate(()=>({frame:window.__brawl.ui.combatIntro.clock.snapshot.frame,phase:document.querySelector('.native-battle-intro').dataset.introPhase,status:document.querySelector('.intro-stable-status').textContent}));
+  assert.equal(brawl.phase,'start');assert.equal(brawl.status,'GO');await page.screenshot({path:`${CONFIG.output}/brawl.png`});
   await page.waitForSelector('.match-screen');
   const completed=await page.evaluate(()=>({time:window.__brawl.match.time,intro:window.__brawl.ui.combatIntro,presented:window.__brawl.match.introPresented,actors:window.__brawl.renderer.introActors.diagnostics,media:window.__introMedia,banner:document.querySelector('#match-banner')?.getAttribute('data-state')}));
   assert.ok(completed.presented);assert.equal(completed.intro,null);assert.equal(completed.actors.actors,0);assert.ok(completed.time<1);

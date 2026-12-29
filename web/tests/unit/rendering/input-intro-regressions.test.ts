@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { fullSpeedStick } from '../../../src/platform/input/stick-vector.ts';
-import { introNestedFrame } from '../../../src/ui/combat/intro-timeline-frame.ts';
+import { introNestedFrame, introStage, introCountdown } from '../../../src/ui/combat/intro-timeline-frame.ts';
 
 test('touch movement stays stopped inside the deadzone and jumps to full speed just outside it', () => {
   assert.deepEqual(fullSpeedStick({x:7,y:0},64,7),{x:0,y:0});
@@ -21,4 +21,13 @@ test('profile timelines hold their terminal frame instead of repeatedly returnin
   assert.equal(introNestedFrame(1,60,3,true),2);
   assert.equal(introNestedFrame(10,60,3,true),2);
   assert.equal(introNestedFrame(1,60,3,false),0);
+});
+
+test('stable intro uses a single roster stage and monotonic countdown', () => {
+  assert.equal(introStage(0,159,487),'overview');
+  assert.equal(introStage(158,159,487),'overview');
+  for (let frame=159;frame<487;frame++) assert.equal(introStage(frame,159,487),'roster');
+  assert.equal(introStage(487,159,487),'start');
+  assert.equal(introStage(552,159,487),'start');
+  assert.deepEqual([6.5,5.8,4.2,3.2,2.2,1.1,0].map(introCountdown),[5,5,4,3,2,1,1]);
 });

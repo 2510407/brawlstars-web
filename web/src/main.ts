@@ -995,8 +995,9 @@ function frame(now: number) {
       if(sample.finished){
         match.introPresented=true;renderer.introActors.clear();ui.match(match);
         input.reset();input.active=!paused;accumulator=0;audio.setState('battle');
+        renderer.render(0,match,null,false,false);
       }else renderer.introActors.render(ui.combatIntro.surfaces,paused?0:elapsed,viewport().scale);
-      renderer.render(0,match,null,false,false);
+      // The intro is opaque; don't render the hidden arena every frame.
     }catch(error){showLobby();ui.loadFailure(error instanceof Error?error.message:String(error));}
     return;
   }

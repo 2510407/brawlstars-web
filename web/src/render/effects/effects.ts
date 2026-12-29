@@ -1,4 +1,5 @@
 import { Group, LinearFilter, Object3D, Texture, TextureLoader, Vector3, type Camera } from 'three';
+import { inheritedBillboardDegrees, projectMotionRotation } from '../core/screen-heading';
 import { combatDependencies } from '../../game/combat/combat-source';
 import { RULES } from '../../game/core/config';
 import { nativeProjectileTrails, PROJECTILE_TRAIL_SOURCE } from '../../game/combat/projectile-trails-source';
@@ -23,7 +24,7 @@ import { loadShieldSuperEffects, mergeShieldSuperEffects } from '../combat/shiel
 
 const VIEW = { pixels: 1 / 50, floor: 0.045, maxEffects: 256, maxParticles: 512, maxDepth: 16, safetyLifetime: 30, milliseconds: 1000 } as const;
 const PATH = '/assets/effects/manifest.json';
-type Anchor = { kind: 'projectile' | 'area' | 'goal' | 'carryable' | 'pickup' | 'summon' | 'fighter'; id: number };
+type Anchor = { kind: 'projectile' | 'area' | 'goal' | 'carryable' | 'pickup' | 'summon' | 'fighter'; id: number; shotOffset?: { x: number; y: number } };
 type ClipComponent = Extract<EffectComponent, { type: 'MovieClip' }>;
 interface ClipState { component: ClipComponent; display: CombatClip; duration: number }
 interface EmitterState { component: Extract<EffectComponent, { type: 'Emitter' }>; source: NativeEmitter; simulation: EffectParticles; displays: Map<number, CombatClip>; failed?: boolean }
@@ -52,6 +53,8 @@ export class EffectGraphics {
   private sound: (name: string) => void = () => {};
   private studioSound: (reference: StudioReference) => void = () => { throw new Error('Studio audio handler unavailable'); };
   private readonly scratch = new Vector3();
+  private readonly headingStart = new Vector3();
+  private readonly headingEnd = new Vector3();
   constructor() {
     this.root.name = 'native-combat-effects';
     const random = new EffectShakeRandom(crypto.getRandomValues(new Uint32Array(1))[0]);
@@ -408,7 +411,10 @@ export class EffectGraphics {
           names=names.filter(Boolean);
           for(const name of names)this.requireAttackResources(name);
           if(this.instances.size+names.length>VIEW.maxEffects)throw new Error('Attack effect capacity');
-          for(const name of names)this.start(name,event.presentationTime ?? event.time,this.scratch.set(point.x,0,point.y),point.angle,event.team===match.player.team,{kind:'fighter',id:fighter.id},0,false,fighter.id===match.player.id);
+          // Capture the fired heading and muzzle offset at release. A next aim or
+          // movement direction must not rotate an already-spawned shot effect.
+          const shotAnchor: Anchor = {kind:'fighter',id:fighter.id,shotOffset:{x:point.x-event.x,y:point.y-event.y}};
+          for(const name of names)this.start(name,event.presentationTime ?? event.time,this.scratch.set(point.x,0,point.y),point.angle,event.team===match.player.team,shotAnchor,0,false,fighter.id===match.player.id);
           if(point.dual && binding.primary)this.attackAlternates.set(fighter.id,1-alternate);
         }catch(error){this.unresolved.add(`attack:${visual.name}:snapshot rejected: ${error instanceof Error ? error.message : String(error)}`);}
         continue;
@@ -440,8 +446,11 @@ export class EffectGraphics {
         const fighter = match.fighters.find(f=>f.id === instance.anchor!.id);
         if (!fighter || fighter.hp <= 0) this.stop(id,match.presentationTime);
         else if (instance.stoppedAt === undefined) {
-          if (instance.source.followParent) instance.position.set(fighter.x,0,fighter.y);
-          if (instance.source.followParentAngle) instance.angle = fighter.angle;
+          if (instance.source.followParent) {
+            const offset=instance.anchor.shotOffset;
+            instance.position.set(fighter.x+(offset?.x??0),0,fighter.y+(offset?.y??0));
+          }
+          if (instance.source.followParentAngle && !instance.anchor.shotOffset) instance.angle = fighter.angle;
         }
       }
       if (instance.anchor?.kind === 'summon') {
@@ -498,13 +507,17 @@ export class EffectGraphics {
         }
       }
       let visible = false;
+      // The simulation angle is a ground (x,z) heading. Camera-facing movies
+      // MUST use the same projected direction as moving projectile graphics.
+      const billboardAngle = instance.source.ignoreInitialAngle&&!instance.source.followParentAngle ? 0 :
+        projectMotionRotation(effectOrigin,Math.cos(instance.angle),0,Math.sin(instance.angle),camera,this.headingStart,this.headingEnd);
       for (const { component, display, duration } of instance.clips) {
         const time = age - component.delay / VIEW.milliseconds;
         const loop = instance.loop;
         display.root.visible = time >= 0 && !stopped && (loop || time < duration);
         if (!display.root.visible) continue;
         const clip = display.library.graph.clips[display.timeline.root], frame = clip ? Math.floor(time * clip.fps) % clip.frames.length : 0;
-        display.update(time, frame, camera, VIEW.pixels, instance.angle, 1, { order: component.layer * 100 });
+        display.update(time, frame, camera, VIEW.pixels, component.groundBasis ? 0 : billboardAngle, 1, { order: component.layer * 100 });
         display.root.scale.x *= component.scale[0]*attachmentScale; display.root.scale.y *= component.scale[1]*attachmentScale;
         display.root.position.copy(effectOrigin);
         if (component.groundBasis) display.root.rotation.set(-Math.PI / 2, 0, -instance.angle);
@@ -543,8 +556,14 @@ export class EffectGraphics {
             let orientedDegrees = degrees;
             const baseTail=sampleCurve(render.tailLength,fraction);
             if (render.orientToDirection && baseTail <= 0) {
-              const motion = nativeParticleMotionAngle(p.position.x-p.previousPosition.x, p.position.y-p.previousPosition.y, p.heading, degrees);
+              const dx=p.position.x-p.previousPosition.x,dz=p.position.y-p.previousPosition.y,dy=(p.position.z-p.previousPosition.z)*PARTICLE_ALTITUDE_SCALE;
+              const motion = nativeParticleMotionAngle(dx, dz, p.heading, degrees);
               p.heading = motion.heading; orientedDegrees = motion.degrees;
+              if (!component.groundBasis && render.billboardAlign !== 2) {
+                const moving=Math.hypot(dx,dy,dz)>1e-9;
+                const screenAngle=projectMotionRotation(display.root.position,moving?dx:Math.cos(p.heading),moving?dy:0,moving?dz:Math.sin(p.heading),camera,this.headingStart,this.headingEnd);
+                orientedDegrees=inheritedBillboardDegrees(screenAngle,degrees+PARTICLE_INHERIT.angleOffset);
+              }
             }
             if (baseTail>0 && render.billboardAlign===0) {
               let width=display.library.particleWidths.get(display.timeline.root);

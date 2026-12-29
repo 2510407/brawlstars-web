@@ -138,9 +138,21 @@ body:has(#native-background)::before,body:has(#native-background)::after{content
 .native-hud-layer{position:absolute;inset:0;pointer-events:none}
 .native-match-hud[hidden],.native-hud-layer[hidden]{display:none}
 .native-battle-intro{position:absolute;inset:0;overflow:hidden;pointer-events:auto;touch-action:none}.native-battle-intro canvas{pointer-events:none}
-.native-battle-intro[data-card-phase="true"]{background:#172338}
-/* Suppress intense additive flashes only in the pre-match profile phase. */
-.native-battle-intro[data-card-phase="true"] g[style*="mix-blend-mode:plus-lighter"],.native-battle-intro[data-card-phase="true"] g[style*="mix-blend-mode:screen"]{mix-blend-mode:normal!important;opacity:.18!important}
+.intro-stable{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(8px,2vh,24px);padding:clamp(12px,3vw,48px);background:radial-gradient(ellipse at 50% 25%,#263b52,#101927 80%);font-family:system-ui,sans-serif;color:#f0f5fa;contain:layout paint;text-align:center}
+.intro-stable-title{font-size:clamp(20px,4.3vh,42px);font-weight:750;letter-spacing:.02em;margin:0}
+.intro-stable-overview{align-self:center;justify-self:center;max-width:min(700px,80%);white-space:pre-line;font-size:clamp(18px,3.2vh,32px);line-height:1.5;color:#d6e4f2}
+.intro-stable-roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,42px);align-items:center;min-height:0}
+.intro-stable-team{min-width:0;display:grid;gap:10px}.intro-stable-team-title{font-size:clamp(12px,2.4vh,20px);letter-spacing:.1em;text-align:left;color:#bbd1e4;margin:0}
+.intro-stable-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,16px)}
+.intro-stable-card{min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;border:1px solid #526a81;border-radius:10px;background:#1c2c3f}
+.intro-stable-team[data-team="opponent"] .intro-stable-card{border-color:#85585e;background:#332a37}
+.intro-stable-card[data-intro-self="true"]{outline:2px solid #60d5ac;outline-offset:2px}
+.intro-stable-portrait{height:clamp(76px,30vh,300px);min-width:0;display:grid;place-items:center;padding:3px;overflow:hidden}
+.intro-stable-canvas{width:100%;height:100%;object-fit:contain;display:block}
+.intro-stable-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 5px;background:#111a28;font-size:clamp(10px,2vh,18px);font-weight:700}
+.intro-stable-status{grid-row:3;font-size:clamp(15px,3vh,28px);font-weight:800;letter-spacing:.07em;color:#d8ebf9;min-height:1.5em}
+.intro-stable-roster[data-solo="true"]{grid-template-columns:1fr}.intro-stable-roster[data-solo="true"] .intro-stable-cards{grid-template-columns:repeat(5,minmax(0,1fr))}.intro-stable-roster[data-solo="true"] .intro-stable-portrait{height:clamp(42px,18vh,180px)}
+@media(max-width:720px) and (orientation:portrait){.intro-stable-roster{grid-template-columns:1fr;gap:8px}.intro-stable-team{gap:5px}.intro-stable-portrait{height:clamp(40px,19vh,160px)}.intro-stable-roster[data-solo="true"] .intro-stable-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.intro-stable-roster[data-solo="true"] .intro-stable-portrait{height:clamp(28px,9vh,72px)}}
 
 .native-recruit-stage,.native-recruit-header,.native-recruit-info,.native-recruit-info-art{position:absolute;inset:0}
 .native-recruit-stage>svg,.native-recruit-header>svg{position:absolute;inset:0}
@@ -181,3 +193,5 @@ body:has(#native-background)::before,body:has(#native-background)::after{content
 .native-page,.native-page *{scrollbar-width:none}.native-page::-webkit-scrollbar,.native-page *::-webkit-scrollbar{display:none;width:0;height:0}
 
 .native-page.native-event-info{background:transparent}.native-event-info::backdrop{background:#000a}
+
+.native-battle-intro[data-intro-phase="start"] .intro-stable-status{grid-row:2;align-self:center;font-size:clamp(2rem,6vw,5rem)}

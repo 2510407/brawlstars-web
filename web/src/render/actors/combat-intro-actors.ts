@@ -1,9 +1,9 @@
 import {PerspectiveCamera,Scene,Color,WebGLRenderTarget,type WebGLRenderer} from 'three';
 import {type ActorModel,ModelLibrary} from './models';
 import {presentationCamera,profileStartPhase} from './presentation';
-import {copyCanvasRGBA} from '../core/readback-rgba';
+import {copyCanvasRGBA,hasVisibleRegion} from '../core/readback-rgba';
 
-const SURFACE={maximumRatio:2,maximumDimension:2048,maximumPixels:1200000,framesPerSecond:30} as const;
+const SURFACE={maximumRatio:2,maximumDimension:2048,maximumPixels:1200000,retryFramesPerSecond:10} as const;
 export interface IntroActorSurface {key:string;id:string;width:number;height:number;canvas:HTMLCanvasElement|null}
 
 export class CombatIntroActors {
@@ -16,6 +16,7 @@ export class CombatIntroActors {
   private imageData:ImageData|null=null;
   private elapsed=0;
   private layoutKey='';
+  private attemptedLayout='';
   private readonly performance={frames:0,maximumMs:0};
   constructor(private readonly renderer:WebGLRenderer,library:ModelLibrary,configure:(scene:Scene)=>unknown,
     private readonly createActor:(slot:IntroActorSurface)=>ActorModel=slot=>library.presentation(slot.id,'profile'),
@@ -46,10 +47,9 @@ export class CombatIntroActors {
 
   render(surfaces:readonly IntroActorSurface[],dt:number,scale:number){
     if(!Number.isFinite(dt)||dt<0||!Number.isFinite(scale)||scale<=0)throw new Error('Invalid introduction actor frame');
-    for(const actor of this.actors.values())actor.update(dt);
     this.elapsed+=dt;
     const active=surfaces.filter(s=>s.canvas);
-    if(!active.length){this.layoutKey='';return;}
+    if(!active.length){this.layoutKey='';this.attemptedLayout='';return;}
     const columns=Math.ceil(Math.sqrt(active.length)),rows=Math.ceil(active.length/columns);
     const baseWidth=Math.max(...active.map(s=>s.width)),baseHeight=Math.max(...active.map(s=>s.height));
     if(!Number.isFinite(baseWidth)||!Number.isFinite(baseHeight)||baseWidth<=0||baseHeight<=0)throw new Error('Invalid introduction actor bounds');
@@ -64,10 +64,12 @@ export class CombatIntroActors {
     const atlasWidth=columns*cellWidth,atlasHeight=rows*cellHeight;
     const layout=active.map(slot=>({slot,width:Math.min(cellWidth,Math.max(1,Math.round(slot.width*ratio))),height:Math.min(cellHeight,Math.max(1,Math.round(slot.height*ratio)))}));
     const key=JSON.stringify([atlasWidth,atlasHeight,layout.map(({slot,width,height})=>[slot.key,width,height])]);
-    // Do not resize, clear or expose the game's onscreen canvas to draw cards.
-    // The animated card surfaces are refreshed at a bounded rate; the main
-    // scene continues rendering at its normal refresh rate.
-    if(key===this.layoutKey&&this.elapsed<1/SURFACE.framesPerSecond)return;
+    // The pre-match roster is a static portrait snapshot. Never repaint
+    // already-complete cards every frame, and retry blank readbacks at 10 Hz.
+    if(key===this.layoutKey)return;
+    if(key===this.attemptedLayout&&this.elapsed<1/SURFACE.retryFramesPerSecond)return;
+    this.attemptedLayout=key;
+    for(const actor of this.actors.values())actor.update(Math.min(this.elapsed,.1));
     const started=performance.now(),previousTarget=renderer.getRenderTarget(),color=renderer.getClearColor(new Color()),alpha=renderer.getClearAlpha(),autoClear=renderer.autoClear;
     const ctx=this.atlas.getContext('2d');
     if(!ctx)throw new Error('Introduction atlas surface unavailable');
@@ -92,17 +94,20 @@ export class CombatIntroActors {
       renderer.readRenderTargetPixels(target,0,0,atlasWidth,atlasHeight,this.pixels!);
       copyCanvasRGBA(this.pixels!,this.imageData!.data,atlasWidth,atlasHeight);
       ctx.putImageData(this.imageData!,0,0);
+      let complete=true;
       for(const [index,{slot,width,height}] of layout.entries()){
         const canvas=slot.canvas;if(!canvas)continue;
+        const x=index%columns*cellWidth,y=atlasHeight-((rows-1-Math.floor(index/columns))*cellHeight+height);
+        // Resize only after a valid portrait is ready. Keep the last good
+        // image on transient empty GPU readbacks instead of flashing blank.
+        if(!hasVisibleRegion(this.imageData!.data,atlasWidth,x,y,width,height)){complete=false;continue;}
         if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
         const card=canvas.getContext('2d');if(!card)throw new Error('Introduction actor surface unavailable');
-        const x=index%columns*cellWidth,y=atlasHeight-((rows-1-Math.floor(index/columns))*cellHeight+height);
-        // Replace one complete frame in a single paint operation.
         card.globalCompositeOperation='copy';
         card.drawImage(this.atlas,x,y,width,height,0,0,width,height);
         card.globalCompositeOperation='source-over';
       }
-      this.layoutKey=key;
+      this.layoutKey=complete?key:'';
     }finally{
       renderer.setRenderTarget(previousTarget);renderer.autoClear=autoClear;renderer.setClearColor(color,alpha);
       this.performance.frames++;this.performance.maximumMs=Math.max(this.performance.maximumMs,performance.now()-started);
@@ -111,7 +116,7 @@ export class CombatIntroActors {
   clear(){
     for(const actor of this.actors.values()){actor.stop();actor.root.removeFromParent();}
     this.actors.clear();this.target?.dispose();this.target=null;this.pixels=null;this.imageData=null;
-    this.atlas.width=this.atlas.height=1;this.layoutKey='';this.elapsed=0;
+    this.atlas.width=this.atlas.height=1;this.layoutKey='';this.attemptedLayout='';this.elapsed=0;
   }
   get diagnostics(){return {actors:this.actors.size,sourceActors:[...this.actors].map(([key,actor])=>({key,id:actor.members[0]?.root.userData.sourceActorId})),performance:{...this.performance}};}
 }

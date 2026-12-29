@@ -18,3 +18,13 @@ export function copyCanvasRGBA(source: Uint8Array, target: Uint8ClampedArray, wi
     }
   }
 }
+
+/** Reject blank/incomplete card renders before replacing a previously painted canvas. */
+export function hasVisibleRegion(data: Uint8ClampedArray, atlasWidth:number,x:number,y:number,width:number,height:number):boolean {
+  const minimum=Math.max(1,Math.ceil(width*height*.005));
+  let count=0;
+  for(let row=y;row<y+height;row++)for(let col=x;col<x+width;col++){
+    if(data[(row*atlasWidth+col)*4+3]>8&&++count>=minimum)return true;
+  }
+  return false;
+}

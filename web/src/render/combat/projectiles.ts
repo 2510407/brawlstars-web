@@ -1,5 +1,5 @@
 import { Group, LinearFilter, Texture, TextureLoader, Vector3, type Camera } from 'three';
-import { projectedSpriteRotation } from '../core/screen-heading';
+import { projectMotionRotation } from '../core/screen-heading';
 import type { Bullet, GameData, Row } from '../../game/core/types';
 import type { Match } from '../../game/core/match';
 import { ModelLibrary } from '../actors/models';
@@ -166,15 +166,7 @@ export class ProjectileGraphics {
     if (!display) return;
     const clip = display.library.graph.clips[display.timeline.root];
     const count = clip?.frames.length ?? 1;
-    this.point.copy(instance.root.position).project(camera);
-    // Sample a short local tangent, not a full second of travel. A long
-    // perspective projection can cross the camera plane and flip the sprite.
-    const tangent = 0.1 / Math.max(VIEW.epsilon, Math.hypot(bullet.vx, bullet.vy));
-    this.direction.set(instance.root.position.x + bullet.vx * tangent, instance.root.position.y, instance.root.position.z + bullet.vy * tangent).project(camera).sub(this.point);
-    // Projection returns normalized device coordinates, not square pixels.
-    // Correct the X/Y ratio before using the vector as a billboard heading.
-    const projection = camera.projectionMatrix.elements;
-    const angle = projectedSpriteRotation(this.direction.x, this.direction.y, Math.abs(projection[5] / projection[0]));
+    const angle = projectMotionRotation(instance.root.position, bullet.vx, 0, bullet.vy, camera, this.point, this.direction);
     const transform = projectileClipTransform(rendering, angle * 180 / Math.PI, count);
     if (rendering === 'UseZFrames' && instance.previousPosition) {
       const dx = instance.root.position.x - instance.previousPosition.x, dy = instance.root.position.y - instance.previousPosition.y, dz = instance.root.position.z - instance.previousPosition.z;
