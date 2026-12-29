@@ -5,12 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
     <meta name="theme-color" content="#0754b7" />
     <link rel="icon" type="image/png" href="/assets/icon.png" />
+    <style>
+      #build-version {
+        position: fixed;
+        top: calc(6px + env(safe-area-inset-top, 0px));
+        right: calc(8px + env(safe-area-inset-right, 0px));
+        z-index: 2147483646;
+        pointer-events: none;
+        padding: 3px 6px;
+        border-radius: 4px;
+        background: rgba(10, 15, 22, 0.7);
+        color: #fff;
+        font: 11px/1.2 ui-monospace, monospace;
+        white-space: nowrap;
+      }
+    </style>
     <title>Brawl Stars Web</title>
   </head>
   <body>
     <canvas id="game" aria-label="Brawl Stars game arena"></canvas>
     <div id="labels" aria-hidden="true"></div>
     <main id="app"></main>
+    <div id="build-version" title="Build revision">__BUILD_VERSION__</div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
