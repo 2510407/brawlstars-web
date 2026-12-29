@@ -33,12 +33,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node web/tools/assets.mjs
       - name: Install and build site
+        env:
+          BRAWL_COPY_PUBLIC: '0'
         run: |
           npm --prefix web ci --no-audit --no-fund
           npm run build
       - name: Move assets into deploy directory without duplicating 5.5 GB
         run: |
-          mv web/public/assets web/dist/assets
+          mkdir -p web/dist/assets
+          find web/public/assets -mindepth 1 -maxdepth 1 -exec mv -t web/dist/assets -- {} +
+          rmdir web/public/assets
           test -f web/dist/assets/game-data.json
           df -h .
       - name: Deploy live site
